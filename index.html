@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BSB Taxi | Transportes Bárbara Miranda – Transporte corporativo y convenios para empresas</title>
+  <meta name="description" content="BSB Taxi – Transportes Bárbara Miranda. Transporte ejecutivo y de personal para empresas, traslados al aeropuerto y convenios corporativos con facturación mensual." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230c0c0e'/><text x='50%' y='58%' font-family='Arial' font-weight='900' font-size='24' fill='%23fff200' text-anchor='middle'>BSB</text></svg>" />
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="logo" aria-label="BSB Taxi, inicio">
+        <img src="assets/logo-bsb.jpg" alt="BSB Taxi Transporte" class="logo__img" width="154" height="54" />
+        <span class="logo__text">
+          <strong>Transportes Bárbara Miranda</strong>
+          <small>Punta Arenas · Magallanes</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#convenios">Convenios</a>
+        <a href="#planes">Planes</a>
+        <a href="#plataforma">Plataforma</a>
+        <a href="#como-funciona">¿Cómo funciona?</a>
+        <a href="#faq">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#contratar" class="btn btn--primary nav__cta">Contratar convenio</a>
+      </nav>
+
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="blob blob--1"></span>
+        <span class="blob blob--2"></span>
+        <span class="grid-lines"></span>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__copy reveal">
+          <span class="pill"><span class="dot"></span> Transporte corporativo 24/7 · Punta Arenas</span>
+          <h1>Movemos a tu equipo, <span class="hl">tu empresa avanza.</span></h1>
+          <p class="lead">
+            En <strong>BSB Taxi – Transportes Bárbara Miranda</strong> somos especialistas en
+            transporte para empresas: traslados ejecutivos, personal por turnos, aeropuerto y
+            eventos, con <strong>convenios a la medida</strong> y facturación mensual.
+          </p>
+          <div class="hero__actions">
+            <a href="#contratar" class="btn btn--primary btn--lg">Contratar convenio
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#servicios" class="btn btn--ghost btn--lg">Ver servicios</a>
+          </div>
+          <ul class="hero__stats">
+            <li><strong data-count="24">0</strong><span>/7 horas de operación</span></li>
+            <li><strong data-count="100" data-suffix="%">0</strong><span>conductores verificados</span></li>
+            <li><strong data-count="30" data-suffix=" días">0</strong><span>facturación mensual</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal" aria-hidden="true">
+          <div class="trip-card">
+            <div class="trip-card__head">
+              <span class="badge badge--ok">Convenio activo</span>
+              <span class="muted">Viaje #BSB-2418</span>
+            </div>
+            <div class="route">
+              <div class="route__point">
+                <span class="route__dot route__dot--a"></span>
+                <div><small>Origen</small><strong>Oficina central</strong></div>
+              </div>
+              <div class="route__line"></div>
+              <div class="route__point">
+                <span class="route__dot route__dot--b"></span>
+                <div><small>Destino</small><strong>Aeropuerto Punta Arenas</strong></div>
+              </div>
+            </div>
+            <div class="trip-card__meta">
+              <div><small>Pasajero</small><strong>Gerencia Comercial</strong></div>
+              <div><small>Centro de costo</small><strong>CC-104</strong></div>
+            </div>
+            <div class="trip-card__driver">
+              <span class="avatar">BM</span>
+              <div><strong>Conductor asignado</strong><small>Sedán ejecutivo · Llega en 6 min</small></div>
+              <span class="eta">6'</span>
+            </div>
+          </div>
+
+          <div class="float-card float-card--1">
+            <span class="ico ico--yellow">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <div><strong>Factura mensual</strong><small>Un solo documento</small></div>
+          </div>
+          <div class="float-card float-card--2">
+            <span class="ico ico--teal">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <div><strong>Gestión de flota propia</strong><small>GPS en tiempo real</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CARRUSEL DE EMPRESAS ============ -->
+    <section class="logos" id="convenios" aria-labelledby="logos-title">
+      <div class="container">
+        <p class="logos__title" id="logos-title">Empresas que confían en nuestros <strong>convenios corporativos</strong></p>
+      </div>
+      <div class="marquee" id="marquee">
+        <div class="marquee__track" id="marqueeTrack">
+          <!-- Empresas en convenio. Para usar el logo en imagen: <div class="company"><img src="assets/logos/archivo.png" alt="Nombre" /></div> -->
+          <div class="company"><span class="company__mark" style="--c:#0369a1">FS</span><span>Frigorífico Simunovic</span></div>
+          <div class="company"><span class="company__mark" style="--c:#c8102e">IN</span><span>INACAP</span></div>
+          <div class="company"><span class="company__mark" style="--c:#00594f">ST</span><span>Santo Tomás</span></div>
+          <div class="company"><span class="company__mark" style="--c:#1e3a8a">SE</span><span>SEREMI de Energía Magallanes</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Servicios para empresas</span>
+          <h2>Todo el transporte que tu empresa necesita, en un solo proveedor</h2>
+          <p>Soluciones flexibles para cada área de tu organización, con la puntualidad y seguridad que exige el mundo corporativo.</p>
+        </div>
+
+        <div class="services">
+          <article class="service reveal">
+            <span class="service__ico"><svg viewBox="0 0 24 24"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1.2-4h5.6L16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="18" r="1.6" fill="currentColor"/><circle cx="16" cy="18" r="1.6" fill="currentColor"/></svg></span>
+            <h3>Traslado ejecutivo</h3>
+            <p>Vehículos sedán y SUV en impecables condiciones para gerentes, directivos y visitas importantes.</p>
+            <ul><li>Conductores con presentación formal</li><li>Puntualidad garantizada</li></ul>
+          </article>
+
+          <article class="service reveal">
+            <span class="service__ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 14.5c3 0 5.5 1.5 5.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <h3>Traslado de personal</h3>
+            <p>Acercamiento de trabajadores por turnos: entrada, salida y turnos nocturnos con rutas planificadas.</p>
+            <ul><li>Rutas optimizadas</li><li>Turnos día, noche y fin de semana</li></ul>
+          </article>
+
+          <article class="service reveal">
+            <span class="service__ico"><svg viewBox="0 0 24 24"><path d="M2.5 13.5l19-6-3 4.5-9 3-4 4-1-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 21h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <h3>Traslados al aeropuerto</h3>
+            <p>Recogida y llegada con seguimiento de vuelos, espera incluida y recepción con letrero.</p>
+            <ul><li>Monitoreo de vuelos</li><li>Recepción de visitas extranjeras</li></ul>
+          </article>
+
+          <article class="service reveal">
+            <span class="service__ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 15l2.5 2L16 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Eventos y reuniones</h3>
+            <p>Coordinamos el traslado de invitados y equipos a seminarios, ferias, capacitaciones y celebraciones.</p>
+            <ul><li>Flota coordinada</li><li>Encargado del evento</li></ul>
+          </article>
+
+          <article class="service reveal">
+            <span class="service__ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <h3>Servicio por hora / a disposición</h3>
+            <p>Vehículo y conductor a disposición de tu empresa por horas o jornada completa para visitas a clientes.</p>
+            <ul><li>Múltiples paradas</li><li>Tarifa por bloque horario</li></ul>
+          </article>
+
+          <article class="service reveal">
+            <span class="service__ico"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M5 10v10h14V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+            <h3>Viajes interurbanos</h3>
+            <p>Traslados a Puerto Natales, faenas y localidades de Magallanes para equipos técnicos, comerciales y de supervisión.</p>
+            <ul><li>Viajes de ida y vuelta</li><li>Cobertura en toda la región</li></ul>
+          </article>
+
+          <article class="service reveal">
+            <span class="service__ico"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 7v10l9 4 9-4V7M12 11v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            <h3>Documentos y encomiendas</h3>
+            <p>Envío rápido y seguro de documentos, contratos, muestras y paquetería entre sucursales y clientes.</p>
+            <ul><li>Entrega el mismo día</li><li>Confirmación de recepción</li></ul>
+          </article>
+
+          <article class="service service--highlight reveal">
+            <span class="service__ico"><svg viewBox="0 0 24 24"><path d="M7 3h10v18l-5-3-5 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 9h4M10 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <h3>Convenio corporativo</h3>
+            <p>Centraliza todos tus traslados con tarifas preferentes, centro de costos y una sola factura al mes.</p>
+            <a href="#contratar" class="link-arrow">Contratar ahora →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BENEFICIOS CONVENIO ============ -->
+    <section class="section section--dark" id="beneficios">
+      <div class="container benefits">
+        <div class="benefits__copy reveal">
+          <span class="eyebrow eyebrow--light">¿Por qué un convenio?</span>
+          <h2>Tu empresa se ocupa del negocio. Nosotros, de moverla.</h2>
+          <p>Con un convenio BSB Taxi tus colaboradores solicitan viajes sin pagar en el momento y tú controlas todo el gasto de transporte desde un solo lugar.</p>
+          <a href="#contratar" class="btn btn--primary btn--lg">Quiero un convenio</a>
+        </div>
+        <div class="benefits__grid">
+          <div class="benefit reveal"><span>01</span><h4>Facturación mensual</h4><p>Una sola factura con el detalle de cada viaje realizado.</p></div>
+          <div class="benefit reveal"><span>02</span><h4>Centros de costo</h4><p>Asigna viajes por área, proyecto o colaborador.</p></div>
+          <div class="benefit reveal"><span>03</span><h4>Tarifas preferentes</h4><p>Valores especiales y fijos para trayectos frecuentes.</p></div>
+          <div class="benefit reveal"><span>04</span><h4>Reportes de uso</h4><p>Informe mensual de viajes, horarios y montos.</p></div>
+          <div class="benefit reveal"><span>05</span><h4>Atención prioritaria</h4><p>Ejecutivo dedicado y línea directa 24/7.</p></div>
+          <div class="benefit reveal"><span>06</span><h4>Seguridad total</h4><p>Conductores verificados, vehículos con seguro y GPS.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLANES ============ -->
+    <section class="section" id="planes">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Planes de convenio</span>
+          <h2>Elige el convenio que se ajusta a tu empresa</h2>
+          <p>Todos los planes se cotizan según tus volúmenes y rutas. Sin costo de inscripción.</p>
+        </div>
+
+        <div class="plans">
+          <article class="plan reveal">
+            <h3>Pyme</h3>
+            <p class="plan__desc">Para pequeñas empresas y oficinas con viajes ocasionales.</p>
+            <p class="plan__vol">Hasta <strong>40 viajes</strong> / mes</p>
+            <ul>
+              <li>Facturación mensual</li>
+              <li>Hasta 10 usuarios autorizados</li>
+              <li>Reporte mensual de viajes</li>
+              <li>Reserva por WhatsApp y teléfono</li>
+            </ul>
+            <button class="btn btn--outline btn--block" data-plan="Pyme">Elegir Pyme</button>
+          </article>
+
+          <article class="plan plan--featured reveal">
+            <span class="plan__tag">Más elegido</span>
+            <h3>Empresa</h3>
+            <p class="plan__desc">Para empresas con traslados frecuentes en varias áreas.</p>
+            <p class="plan__vol">Hasta <strong>200 viajes</strong> / mes</p>
+            <ul>
+              <li>Todo lo del plan Pyme</li>
+              <li>Usuarios ilimitados</li>
+              <li>Centros de costo por área</li>
+              <li>Tarifas fijas en rutas frecuentes</li>
+              <li>Ejecutivo de cuenta asignado</li>
+            </ul>
+            <button class="btn btn--primary btn--block" data-plan="Empresa">Elegir Empresa</button>
+          </article>
+
+          <article class="plan reveal">
+            <h3>Corporativo</h3>
+            <p class="plan__desc">Para grandes compañías, faenas y traslado de personal por turnos.</p>
+            <p class="plan__vol"><strong>Volumen a medida</strong></p>
+            <ul>
+              <li>Todo lo del plan Empresa</li>
+              <li>Rutas de acercamiento de personal</li>
+              <li>Flota dedicada</li>
+              <li>Reportes personalizados</li>
+              <li>Acuerdo de nivel de servicio (SLA)</li>
+            </ul>
+            <button class="btn btn--outline btn--block" data-plan="Corporativo">Elegir Corporativo</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLATAFORMA DE GESTIÓN DE FLOTAS ============ -->
+    <section class="section fleet" id="plataforma">
+      <div class="fleet__glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow eyebrow--light">Tecnología propia</span>
+          <h2>Nuestro propio sistema digital de <span class="text-yellow">gestión de flotas</span></h2>
+          <p>Desarrollamos una plataforma propia para controlar cada viaje en tiempo real: más seguridad para tu empresa, más orden para cada conductor.</p>
+        </div>
+
+        <div class="showcase reveal" id="showcase">
+          <div class="showcase__tabs" role="tablist" aria-label="Funciones del sistema">
+            <button class="stab is-active" role="tab" aria-selected="true" data-slide="0">
+              <span class="stab__ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg></span>
+              <span><strong>Monitoreo GPS en vivo</strong><small>Ubicación de cada vehículo en tiempo real.</small></span>
+              <i class="stab__bar"></i>
+            </button>
+            <button class="stab" role="tab" aria-selected="false" data-slide="1">
+              <span class="stab__ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span><strong>Asignación de viajes</strong><small>Solicitudes, despacho y estado de cada servicio.</small></span>
+              <i class="stab__bar"></i>
+            </button>
+            <button class="stab" role="tab" aria-selected="false" data-slide="2">
+              <span class="stab__ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span><strong>Reportes y facturación</strong><small>Historial por empresa, centro de costo y conductor.</small></span>
+              <i class="stab__bar"></i>
+            </button>
+            <button class="stab" role="tab" aria-selected="false" data-slide="3">
+              <span class="stab__ico"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span><strong>App para conductores</strong><small>Recibe viajes y lleva el control de tu trabajo.</small></span>
+              <i class="stab__bar"></i>
+            </button>
+          </div>
+
+          <div class="device" aria-live="polite">
+            <div class="device__bar">
+              <span></span><span></span><span></span>
+              <em>BSB Flota · Panel de control</em>
+              <b class="live"><i></i> EN VIVO</b>
+            </div>
+            <div class="device__screen">
+
+              <!-- Slide 1: Mapa -->
+              <div class="slide is-active" data-slide="0">
+                <div class="map">
+                  <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <rect width="400" height="260" fill="#17171b"/>
+                    <path d="M0 225 Q120 200 200 230 T400 215 V260 H0z" fill="#12303a"/>
+                    <g stroke="#2a2a30" stroke-width="10" fill="none" stroke-linecap="round">
+                      <path d="M20 40 H380"/><path d="M20 120 H380"/><path d="M20 190 H380"/>
+                      <path d="M70 20 V210"/><path d="M190 20 V210"/><path d="M310 20 V210"/>
+                    </g>
+                    <g stroke="#34343b" stroke-width="3" fill="none">
+                      <path d="M130 20 V210"/><path d="M250 20 V210"/><path d="M20 80 H380"/><path d="M20 155 H380"/>
+                    </g>
+                    <path id="r1" d="M70 190 V120 H190 V40 H310" fill="none" stroke="#fff200" stroke-width="3" stroke-dasharray="6 6" opacity=".6"/>
+                    <path id="r2" d="M380 120 H310 V190 H130 V80" fill="none"/>
+                    <path id="r3" d="M20 40 H130 V155 H250 V40" fill="none"/>
+                    <g><circle r="9" fill="#fff200"/><circle r="4" fill="#0c0c0e"/><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#r1"/></animateMotion></g>
+                    <g><circle r="8" fill="#14b8a6"/><circle r="3.5" fill="#0c0c0e"/><animateMotion dur="11s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></g>
+                    <g><circle r="8" fill="#14b8a6"/><circle r="3.5" fill="#0c0c0e"/><animateMotion dur="13s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></g>
+                    <circle cx="310" cy="40" r="7" fill="none" stroke="#fff200" stroke-width="3"/>
+                    <text x="322" y="34" fill="#fff200" font-size="11" font-family="sans-serif" font-weight="700">Destino</text>
+                  </svg>
+                  <div class="map__panel">
+                    <strong>6</strong><small>vehículos en ruta</small>
+                    <hr />
+                    <span class="lg lg--y">Viaje convenio</span>
+                    <span class="lg lg--t">Disponibles</span>
+                  </div>
+                  <div class="map__toast">✓ Pasajero a bordo · ETA 8 min</div>
+                </div>
+              </div>
+
+              <!-- Slide 2: Viajes -->
+              <div class="slide" data-slide="1">
+                <div class="trips">
+                  <div class="trips__head"><strong>Viajes de hoy</strong><span class="chip chip--y">+ Nuevo viaje</span></div>
+                  <ul>
+                    <li><time>07:30</time><div><strong>Turno mañana · Personal</strong><small>Centro → Planta</small></div><span class="chip chip--ok">Completado</span></li>
+                    <li><time>09:15</time><div><strong>Gerencia · Ejecutivo</strong><small>Oficina → Aeropuerto</small></div><span class="chip chip--live">En curso</span></li>
+                    <li><time>11:00</time><div><strong>Documentos · Urgente</strong><small>Sucursal A → Sucursal B</small></div><span class="chip chip--y">Asignado</span></li>
+                    <li><time>13:45</time><div><strong>Visita técnica</strong><small>Oficina → Faena</small></div><span class="chip">Programado</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Slide 3: Reportes -->
+              <div class="slide" data-slide="2">
+                <div class="report">
+                  <div class="kpis">
+                    <div><small>Viajes del mes</small><strong>128</strong></div>
+                    <div><small>Puntualidad</small><strong>98%</strong></div>
+                    <div><small>Centros de costo</small><strong>5</strong></div>
+                  </div>
+                  <div class="bars" aria-hidden="true">
+                    <span style="--h:45%"><i>L</i></span><span style="--h:70%"><i>M</i></span><span style="--h:55%"><i>M</i></span>
+                    <span style="--h:85%"><i>J</i></span><span style="--h:95%" class="is-hi"><i>V</i></span><span style="--h:35%"><i>S</i></span><span style="--h:25%"><i>D</i></span>
+                  </div>
+                  <div class="report__foot"><span>📄 Factura mensual lista</span><span class="chip chip--y">Descargar</span></div>
+                </div>
+              </div>
+
+              <!-- Slide 4: App conductor -->
+              <div class="slide" data-slide="3">
+                <div class="phone-wrap">
+                  <div class="phone">
+                    <div class="phone__notch"></div>
+                    <div class="phone__top"><small>Hola, conductor 👋</small><strong>Hoy: 9 viajes</strong></div>
+                    <div class="phone__balance"><small>Saldo total</small><strong>$487.500</strong><em>142 viajes realizados</em></div>
+                    <div class="phone__card">
+                      <span class="chip chip--y">Nuevo viaje</span>
+                      <p><strong>Empresa en convenio</strong><br /><small>Recogida en 4 min · Centro</small></p>
+                      <button type="button" tabindex="-1">Aceptar viaje</button>
+                    </div>
+                    <div class="phone__row"><span>Ranking</span><b class="star">★ 4,9 · Top 3</b></div>
+                  </div>
+                  <ul class="phone-points">
+                    <li>Recibe solicitudes directo en tu celular</li>
+                    <li>Revisa tu ranking y calificaciones</li>
+                    <li>Saldo total de tus viajes realizados</li>
+                    <li>Historial y resumen de tu trabajo</li>
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- App del chofer en detalle -->
+        <div class="dapp" id="app-chofer">
+          <div class="dapp__head reveal">
+            <span class="eyebrow eyebrow--light">App del chofer</span>
+            <h3>Todo tu trabajo, en la palma de tu mano</h3>
+            <p>Cada conductor tiene su propia app para recibir viajes, revisar su <strong>ranking</strong> y conocer en todo momento el <strong>saldo total</strong> de los viajes realizados.</p>
+          </div>
+
+          <div class="dapp__grid">
+            <!-- Celular grande -->
+            <div class="dapp__phone reveal" aria-hidden="true">
+              <div class="bigphone">
+                <div class="bigphone__notch"></div>
+
+                <div class="bp-profile">
+                  <span class="bp-avatar">JC</span>
+                  <div><strong>Juan C.</strong><small>Licencia profesional · Taxi</small></div>
+                  <span class="bp-status">● En línea</span>
+                </div>
+
+                <div class="bp-balance">
+                  <small>Saldo total de viajes realizados</small>
+                  <strong>$<span data-money="487500">0</span></strong>
+                  <div class="bp-balance__row">
+                    <span><b>142</b> viajes</span>
+                    <span><b>$62.400</b> esta semana</span>
+                  </div>
+                  <div class="bp-spark">
+                    <i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:35%"></i><i style="--h:70%"></i><i style="--h:60%"></i><i style="--h:90%"></i><i style="--h:75%"></i>
+                  </div>
+                </div>
+
+                <div class="bp-rank">
+                  <div class="bp-rank__pos"><small>Ranking</small><strong>#3</strong><em>de la flota</em></div>
+                  <div class="bp-rank__score">
+                    <strong>4,9</strong>
+                    <span class="stars" style="--rating:4.9" aria-label="4,9 de 5"></span>
+                    <small>98 calificaciones</small>
+                  </div>
+                </div>
+
+                <div class="bp-list">
+                  <div class="bp-list__head"><strong>Últimos viajes</strong><small>Ver todo</small></div>
+                  <div class="bp-trip"><span>✓</span><div><b>Centro → Aeropuerto</b><small>Hoy 09:15 · ★ 5</small></div><em>$14.500</em></div>
+                  <div class="bp-trip"><span>✓</span><div><b>Oficina → Planta</b><small>Hoy 07:30 · ★ 5</small></div><em>$9.800</em></div>
+                  <div class="bp-trip"><span>✓</span><div><b>Sucursal A → B</b><small>Ayer 18:40 · ★ 4</small></div><em>$6.200</em></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Funciones -->
+            <div class="dapp__features">
+              <article class="dfeat dfeat--main reveal">
+                <span class="dfeat__ico">🏆</span>
+                <div>
+                  <h4>Revisión de ranking</h4>
+                  <p>Consulta tu posición en el ranking de la flota, tu calificación promedio y los comentarios de los pasajeros. Los conductores mejor evaluados tienen <strong>prioridad en los viajes de empresas en convenio</strong>.</p>
+                </div>
+              </article>
+              <article class="dfeat dfeat--main reveal">
+                <span class="dfeat__ico">💰</span>
+                <div>
+                  <h4>Saldo total de viajes realizados</h4>
+                  <p>Revisa en tiempo real el monto acumulado por todos tus viajes, con resumen diario, semanal y mensual. Sabes exactamente cuánto has generado, viaje a viaje.</p>
+                </div>
+              </article>
+              <article class="dfeat reveal">
+                <span class="dfeat__ico">📋</span>
+                <div><h4>Historial detallado</h4><p>Fecha, ruta, empresa, calificación y monto de cada servicio.</p></div>
+              </article>
+              <article class="dfeat reveal">
+                <span class="dfeat__ico">🔔</span>
+                <div><h4>Viajes al instante</h4><p>Recibe y acepta solicitudes desde tu celular.</p></div>
+              </article>
+              <article class="dfeat reveal">
+                <span class="dfeat__ico">📍</span>
+                <div><h4>GPS y navegación</h4><p>Ruta al pasajero y registro automático del viaje.</p></div>
+              </article>
+              <article class="dfeat reveal">
+                <span class="dfeat__ico">🟢</span>
+                <div><h4>Control de disponibilidad</h4><p>Activa o pausa tu estado cuando quieras.</p></div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conductores -->
+        <div class="drivers reveal">
+          <div class="drivers__badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="drivers__copy">
+            <h3>¿Eres conductor con licencia para taxi?</h3>
+            <p>Nuestro sistema de gestión de flotas está <strong>disponible para cualquier chofer con licencia profesional para taxi</strong>. Súmate, organiza tus viajes y trabaja con empresas en convenio.</p>
+          </div>
+          <a href="#" class="btn btn--primary btn--lg js-driver-link" target="_blank" rel="noopener">Quiero usar el sistema</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CÓMO FUNCIONA ============ -->
+    <section class="section section--soft" id="como-funciona">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">¿Cómo funciona?</span>
+          <h2>Tu convenio listo en 4 simples pasos</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal"><span class="step__n">1</span><h4>Solicita en línea</h4><p>Completa el formulario de convenio con los datos de tu empresa.</p></li>
+          <li class="step reveal"><span class="step__n">2</span><h4>Recibe tu propuesta</h4><p>Te enviamos una propuesta con tarifas según tus rutas y volumen.</p></li>
+          <li class="step reveal"><span class="step__n">3</span><h4>Firma el convenio</h4><p>Formalizamos el acuerdo y registramos a tus usuarios autorizados.</p></li>
+          <li class="step reveal"><span class="step__n">4</span><h4>¡A moverse!</h4><p>Tus colaboradores solicitan viajes y tú pagas a fin de mes.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CONTRATAR CONVENIO ============ -->
+    <section class="section" id="contratar">
+      <div class="container contract">
+        <aside class="contract__aside reveal">
+          <span class="eyebrow">Contratar convenio</span>
+          <h2>Solicita tu convenio empresarial en línea</h2>
+          <p>Completa los datos y un ejecutivo de BSB Taxi te contactará con una propuesta a la medida de tu empresa.</p>
+          <ul class="checklist">
+            <li>Sin costo de inscripción</li>
+            <li>Respuesta en menos de 24 horas hábiles</li>
+            <li>Tarifas preferentes desde el primer mes</li>
+          </ul>
+          <div class="contract__help">
+            <strong>¿Prefieres hablar con alguien?</strong>
+            <a href="#" class="js-whatsapp-link">Escríbenos por WhatsApp</a>
+          </div>
+        </aside>
+
+        <div class="form-card reveal">
+          <div class="progress" aria-hidden="true">
+            <div class="progress__bar" id="progressBar"></div>
+          </div>
+          <ol class="stepper" id="stepper">
+            <li class="is-active">Empresa</li>
+            <li>Contacto</li>
+            <li>Servicio</li>
+            <li>Confirmar</li>
+          </ol>
+
+          <form id="contractForm" novalidate>
+            <!-- Paso 1 -->
+            <fieldset class="fstep is-active" data-step="1">
+              <legend>Datos de la empresa</legend>
+              <div class="grid-2">
+                <label class="field">
+                  <span>Razón social *</span>
+                  <input name="razonSocial" required placeholder="Ej: Comercial Austral SpA" />
+                </label>
+                <label class="field">
+                  <span>RUT empresa *</span>
+                  <input name="rut" required placeholder="76.123.456-7" data-validate="rut" />
+                </label>
+                <label class="field">
+                  <span>Giro / Rubro *</span>
+                  <input name="giro" required placeholder="Ej: Construcción" />
+                </label>
+                <label class="field">
+                  <span>N.º de colaboradores</span>
+                  <select name="colaboradores">
+                    <option value="1 - 10">1 - 10</option>
+                    <option value="11 - 50">11 - 50</option>
+                    <option value="51 - 200">51 - 200</option>
+                    <option value="Más de 200">Más de 200</option>
+                  </select>
+                </label>
+                <label class="field field--full">
+                  <span>Dirección *</span>
+                  <input name="direccion" required placeholder="Calle, número, oficina" />
+                </label>
+                <label class="field">
+                  <span>Comuna *</span>
+                  <input name="comuna" required placeholder="Ej: Punta Arenas" />
+                </label>
+                <label class="field">
+                  <span>Ciudad *</span>
+                  <input name="ciudad" required placeholder="Ej: Punta Arenas" />
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Paso 2 -->
+            <fieldset class="fstep" data-step="2">
+              <legend>Persona de contacto</legend>
+              <div class="grid-2">
+                <label class="field">
+                  <span>Nombre completo *</span>
+                  <input name="nombre" required placeholder="Nombre y apellido" autocomplete="name" />
+                </label>
+                <label class="field">
+                  <span>Cargo *</span>
+                  <input name="cargo" required placeholder="Ej: Jefe de Administración" />
+                </label>
+                <label class="field">
+                  <span>Correo corporativo *</span>
+                  <input name="email" type="email" required placeholder="nombre@empresa.cl" autocomplete="email" />
+                </label>
+                <label class="field">
+                  <span>Teléfono *</span>
+                  <input name="telefono" type="tel" required placeholder="+56 9 1234 5678" autocomplete="tel" data-validate="phone" />
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Paso 3 -->
+            <fieldset class="fstep" data-step="3">
+              <legend>¿Qué necesita tu empresa?</legend>
+
+              <div class="field">
+                <span>Plan de convenio *</span>
+                <div class="plan-picker">
+                  <label><input type="radio" name="plan" value="Pyme" required /><span><strong>Pyme</strong><small>Hasta 40 viajes/mes</small></span></label>
+                  <label><input type="radio" name="plan" value="Empresa" checked /><span><strong>Empresa</strong><small>Hasta 200 viajes/mes</small></span></label>
+                  <label><input type="radio" name="plan" value="Corporativo" /><span><strong>Corporativo</strong><small>Volumen a medida</small></span></label>
+                </div>
+              </div>
+
+              <div class="field">
+                <span>Servicios de interés *</span>
+                <div class="chips" data-group="servicios">
+                  <label><input type="checkbox" name="servicios" value="Traslado ejecutivo" /><span>Traslado ejecutivo</span></label>
+                  <label><input type="checkbox" name="servicios" value="Traslado de personal" /><span>Traslado de personal</span></label>
+                  <label><input type="checkbox" name="servicios" value="Aeropuerto" /><span>Aeropuerto</span></label>
+                  <label><input type="checkbox" name="servicios" value="Eventos" /><span>Eventos</span></label>
+                  <label><input type="checkbox" name="servicios" value="Por hora" /><span>Por hora</span></label>
+                  <label><input type="checkbox" name="servicios" value="Interurbano" /><span>Interurbano</span></label>
+                  <label><input type="checkbox" name="servicios" value="Documentos" /><span>Documentos</span></label>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>Viajes estimados al mes</span>
+                  <select name="viajes">
+                    <option>Menos de 20</option>
+                    <option selected>20 - 50</option>
+                    <option>51 - 100</option>
+                    <option>101 - 200</option>
+                    <option>Más de 200</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Fecha de inicio deseada</span>
+                  <input name="inicio" type="date" />
+                </label>
+                <label class="field field--full">
+                  <span>Comentarios o rutas frecuentes</span>
+                  <textarea name="comentarios" rows="3" placeholder="Ej: Oficina centro ↔ Aeropuerto, 3 veces por semana"></textarea>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Paso 4 -->
+            <fieldset class="fstep" data-step="4">
+              <legend>Revisa y confirma tu solicitud</legend>
+              <div class="summary" id="summary"></div>
+              <label class="check">
+                <input type="checkbox" name="acepta" required />
+                <span>Acepto ser contactado por BSB Taxi – Transportes Bárbara Miranda y el tratamiento de mis datos para la evaluación del convenio. *</span>
+              </label>
+            </fieldset>
+
+            <p class="form-error" id="formError" role="alert" hidden></p>
+
+            <div class="form-nav">
+              <button type="button" class="btn btn--ghost" id="prevBtn" hidden>← Atrás</button>
+              <button type="button" class="btn btn--primary" id="nextBtn">Continuar →</button>
+              <button type="submit" class="btn btn--primary" id="submitBtn" hidden>Enviar solicitud</button>
+            </div>
+          </form>
+
+          <div class="success" id="success" hidden>
+            <div class="success__ico">
+              <svg viewBox="0 0 24 24" width="40" height="40"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>¡Solicitud enviada!</h3>
+            <p>Tu número de solicitud es <strong id="requestId"></strong>.<br />Un ejecutivo te contactará en menos de 24 horas hábiles.</p>
+            <div class="success__actions">
+              <a class="btn btn--primary" id="successWhatsapp" target="_blank" rel="noopener">Enviar también por WhatsApp</a>
+              <button class="btn btn--ghost" id="newRequest" type="button">Nueva solicitud</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section section--soft" id="faq">
+      <div class="container faq">
+        <div class="section__head reveal">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2>Resolvemos tus dudas</h2>
+        </div>
+        <div class="accordion">
+          <details class="reveal" open>
+            <summary>¿Qué requisitos necesito para un convenio?</summary>
+            <p>Solo necesitas ser una empresa con RUT vigente e iniciación de actividades. Completas el formulario en línea, te enviamos la propuesta y firmamos el convenio.</p>
+          </details>
+          <details class="reveal">
+            <summary>¿Cómo se paga el servicio?</summary>
+            <p>Los viajes se acumulan durante el mes y emitimos una única factura con el detalle de cada traslado. El pago se realiza por transferencia según el plazo acordado en el convenio.</p>
+          </details>
+          <details class="reveal">
+            <summary>¿Quiénes pueden solicitar viajes?</summary>
+            <p>Solo los usuarios que la empresa autorice. Puedes agregar o quitar usuarios en cualquier momento y asignarlos a distintos centros de costo.</p>
+          </details>
+          <details class="reveal">
+            <summary>¿Atienden de noche y fines de semana?</summary>
+            <p>Sí. Operamos 24 horas, los 7 días de la semana, incluyendo festivos, ideal para turnos de personal y vuelos de madrugada.</p>
+          </details>
+          <details class="reveal">
+            <summary>¿Puedo cambiar de plan después?</summary>
+            <p>Por supuesto. Revisamos tu uso periódicamente y podemos ajustar tu plan según el volumen real de viajes de tu empresa.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA + CONTACTO ============ -->
+    <section class="cta-band">
+      <div class="container cta-band__inner reveal">
+        <div>
+          <h2>¿Listo para mover a tu empresa con BSB Taxi?</h2>
+          <p>Solicita tu convenio hoy y comienza a viajar con tarifas preferentes.</p>
+        </div>
+        <a href="#contratar" class="btn btn--dark btn--lg">Contratar convenio</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="contacto">
+    <div class="container footer__grid">
+      <div>
+        <a href="#inicio" class="logo logo--light">
+          <img src="assets/logo-bsb.jpg" alt="BSB Taxi Transporte" class="logo__img logo__img--footer" width="200" height="69" />
+        </a>
+        <p class="footer__about">Transporte corporativo seguro, puntual y profesional. Convenios a la medida para empresas de todos los tamaños.</p>
+      </div>
+      <div>
+        <h5>Servicios</h5>
+        <ul>
+          <li><a href="#servicios">Traslado ejecutivo</a></li>
+          <li><a href="#servicios">Traslado de personal</a></li>
+          <li><a href="#servicios">Aeropuerto</a></li>
+          <li><a href="#servicios">Eventos corporativos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Empresa</h5>
+        <ul>
+          <li><a href="#planes">Planes de convenio</a></li>
+          <li><a href="#como-funciona">¿Cómo funciona?</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+          <li><a href="#contratar">Contratar convenio</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contacto</h5>
+        <ul class="contact-list">
+          <li><span>📞</span> <a href="#" class="js-phone-link" data-fill="phone"></a></li>
+          <li><span>💬</span> <a href="#" class="js-whatsapp-link">WhatsApp</a></li>
+          <li><span>✉️</span> <a href="#" class="js-email-link" data-fill="email"></a></li>
+          <li><span>📍</span> <span data-fill="address"></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span id="year"></span> BSB Taxi – Transportes Bárbara Miranda. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flotante -->
+  <a href="#" class="wa-float js-whatsapp-link" aria-label="Escríbenos por WhatsApp" target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6S22.1 26.4 16 26.4zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
