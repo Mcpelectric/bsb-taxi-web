@@ -224,6 +224,28 @@ document.addEventListener("DOMContentLoaded", () => {
       <small>Enviada ${esc(i.createdDate)}</small>${i.other.phone ? contact(i.other) : `<small>Publicado por ${esc(i.other.name)}</small>`}</div>
       <div class="ilist__act">${statusChip(i.statusLabel, intKind(i.status))}</div></li>`).join("")}</ul>` : `<p class="muted">Aún no has mostrado interés en ningún aviso. <a href="index.html#bolsa">Ver la bolsa</a></p>`;
 
+  // Flota BSB: el propietario pide que su taxi entre a la flota con un chofer (BSB aprueba)
+  const fleetHtml = (v, drivers) => {
+    const f = v.fleet;
+    const active = f && f.status === "active";
+    const pending = f && (f.status === "requested" || f.request);
+    const kind = active ? "ok" : pending ? "warn" : f && f.status === "rejected" ? "bad" : "muted";
+    const head = f ? `<p><strong>Flota BSB:</strong> ${statusChip(f.statusLabel, kind)}${f.driverName && f.status !== "rejected" ? ` · Chofer: <strong>${esc(f.driverName)}</strong>` : ""}</p>
+      ${f.request ? `<p class="muted">Cambio de chofer a <strong>${esc(f.request.driverName)}</strong> en revisión.</p>` : ""}
+      ${f.note ? `<p class="muted">${esc(f.note)}</p>` : ""}` : `<p><strong>Flota BSB:</strong> este taxi aún no trabaja con BSB.</p>`;
+    const canAsk = v.status === "verified" && !pending;
+    const options = drivers.filter(x => !(active && x.personId && f.driverName === x.name));
+    const form = canAsk ? (options.length ? `<form class="fleet__form" data-fleet="${esc(v.id)}" novalidate>
+        <label class="field"><span>${active ? "Cambiar chofer a" : "Chofer que lo manejará"}</span><select name="personId"><option value="">Selecciona…</option>${options.map(x => `<option value="${esc(x.personId)}">${esc(x.name)}${x.self ? " (yo)" : ""}</option>`).join("")}</select></label>
+        <button type="submit" class="btn btn--dark btn--sm">${active ? "Pedir cambio de chofer" : "Sumar a la flota BSB"}</button>
+        <p class="form-error" data-error hidden></p></form>`
+      : `<p class="muted small">Para sumarlo a la flota necesitas un chofer BSB: acepta a uno en la bolsa (o postula tú como chofer).</p>`) : "";
+    const actions = pending ? `<button type="button" class="btn btn--ghost btn--sm" data-fleet-cancel="${esc(v.id)}">Cancelar solicitud</button>`
+      : active ? `<button type="button" class="btn btn--ghost btn--sm" data-fleet-withdraw="${esc(v.id)}">Retirar de la flota</button>` : "";
+    return `<div class="fleet">${head}${form}${actions}
+      ${!active ? `<p class="muted small">En la flota, el chofer entra a la app de BSB con su PIN, inicia turno, recibe viajes de empresas con convenio y reserva rutas.</p>` : ""}</div>`;
+  };
+
   const renderOwner = (d) => {
     const verified = d.vehicles.filter(v => v.status === "verified");
     return `
@@ -233,6 +255,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ${d.vehicles.map(v => `<div class="vcard">
           <div class="pcard__top"><h4>${esc(v.tipo)} · ${esc(v.modelo)} · <span class="mono">${esc(v.patente)}</span></h4>${statusChip(v.statusLabel, v.status === "verified" ? "ok" : v.status === "pending" ? "warn" : "bad")}</div>
           ${checksHtml(v.checks)}${v.reviewNote ? `<p class="muted">${esc(v.reviewNote)}</p>` : ""}
+          ${fleetHtml(v, d.fleetDrivers || [])}
           <button type="button" class="btn btn--ghost btn--sm" data-toggle="renew-${esc(v.id)}">Actualizar documentos</button>
           <form class="subform" id="renew-${esc(v.id)}" data-renew="${esc(v.id)}" hidden novalidate>
             <div class="grid-2">${dateFields(v)}</div><div class="docs">${docTiles(false, true)}</div>
@@ -335,6 +358,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const r = await busy(rb, () => api(`/interests/${encodeURIComponent(rb.dataset.respond)}/respond`, { method: "POST", body: { accept } }));
       flash(r.data.message || "Listo.", r.ok); if (r.ok) loadPanel(); return;
     }
+    const fc = e.target.closest("[data-fleet-cancel], [data-fleet-withdraw]");
+    if (fc) {
+      const withdraw = !!fc.dataset.fleetWithdraw;
+      if (!confirm(withdraw ? "¿Retirar este taxi de la flota? Dejará de recibir viajes y sus reservas futuras quedarán libres." : "¿Cancelar la solicitud?")) return;
+      const r = await busy(fc, () => api(`/owner/vehicles/${encodeURIComponent(fc.dataset.fleetWithdraw || fc.dataset.fleetCancel)}/fleet/withdraw`, { method: "POST", body: { onlyRequest: !withdraw } }));
+      flash(r.data.message || "Listo.", r.ok); if (r.ok) loadPanel(); return;
+    }
     const cb = e.target.closest("[data-close-post]");
     if (cb) {
       if (!confirm("¿Cerrar este aviso? Dejará de mostrarse en la bolsa.")) return;
@@ -351,6 +381,9 @@ document.addEventListener("DOMContentLoaded", () => {
       r = await busy(btn, () => api("/owner/vehicles", { method: "POST", form: new FormData(form) }));
     } else if (form.dataset.renew) {
       r = await busy(btn, () => api(`/owner/vehicles/${encodeURIComponent(form.dataset.renew)}/renew`, { method: "POST", form: new FormData(form) }));
+    } else if (form.dataset.fleet) {
+      if (!f.personId.value) return err(form, "Elige el chofer.");
+      r = await busy(btn, () => api(`/owner/vehicles/${encodeURIComponent(form.dataset.fleet)}/fleet`, { method: "POST", body: { personId: f.personId.value } }));
     } else if (form.id === "ownerPost") {
       if (!f.vehicleId.value || !f.turno.value || !f.modalidad.value || !f.comuna.value.trim()) return err(form, "Elige taxi, turno, modalidad de pago y sector.");
       r = await busy(btn, () => api("/owner/posts", { method: "POST", body: { vehicleId: f.vehicleId.value, turno: f.turno.value, modalidad: f.modalidad.value, comuna: f.comuna.value, condiciones: f.condiciones.value, requisitos: f.requisitos.value } }));

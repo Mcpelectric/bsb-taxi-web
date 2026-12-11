@@ -1012,3 +1012,9 @@ p { margin: 0 0 1em; }
   .ilist li { flex-direction: column; }
   .ilist__act { justify-content: flex-start; }
 }
+
+.fleet { margin: .8rem 0; padding: .9rem; border-radius: var(--radius-sm); background: var(--soft); font-size: .9rem; }
+.fleet p { margin: 0 0 .5rem; }
+.fleet__form { display: flex; flex-wrap: wrap; gap: .6rem; align-items: flex-end; margin-bottom: .5rem; }
+.fleet__form .field { flex: 1 1 200px; margin: 0; }
+.fleet__form .form-error { flex-basis: 100%; margin: 0; }

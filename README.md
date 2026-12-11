@@ -78,6 +78,7 @@ La sección **Conductores** (`#postula`) recibe postulaciones de taxistas con su
   - **Chofer:** entra con RUT + PIN de la app. Ve su perfil y el vencimiento de su licencia, publica o cierra su aviso, ve los propietarios interesados y los acepta o rechaza, y ve las respuestas de los taxis a los que postuló.
   - **Propietario:** se registra con su cédula y los documentos de su taxi, BSB lo aprueba y activa su cuenta con RUT + código. Gestiona sus taxis (documentos y alertas de vencimiento), publica avisos y acepta choferes.
   - Al aceptar una solicitud, ambos ven el teléfono y correo del otro.
+  - **Flota BSB:** en cada taxi verificado el propietario elige un chofer (uno aceptado en la bolsa, o él mismo si es chofer BSB) y pide sumarlo a la flota. Cuando BSB lo aprueba, ese chofer trabaja con la app de BSB (viajes de empresas con convenio y reserva de rutas). Desde ahí también puede pedir un cambio de chofer o retirar el taxi.
 - En la bolsa pública no se muestran teléfonos, correos, RUT, patentes ni apellidos.
 - Si `CONFIG.erpUrl` está vacío, la Bolsa y Mi cuenta se ocultan o muestran un aviso.
 - La sesión se guarda en el navegador (`localStorage`, clave `bsbCuenta`) y dura 12 horas como máximo.
