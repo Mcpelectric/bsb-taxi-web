@@ -10,8 +10,8 @@
   --yellow-2: #f5e400;
   --teal: #14b8a6;
   --ink: #0f172a;
-  --text: #334155;
-  --muted: #64748b;
+  --text: #1e293b;
+  --muted: #475569;
   --line: #e2e8f0;
   --soft: #f6f6f3;
   --white: #ffffff;
@@ -34,6 +34,7 @@ body {
   color: var(--text);
   background: var(--white);
   line-height: 1.6;
+  font-weight: 500;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -1013,8 +1014,8 @@ p { margin: 0 0 1em; }
   .ilist__act { justify-content: flex-start; }
 }
 
-.fleet { margin: .8rem 0; padding: .9rem; border-radius: var(--radius-sm); background: var(--soft); font-size: .9rem; }
-.fleet p { margin: 0 0 .5rem; }
+.acct .fleet { margin: .8rem 0; padding: .9rem; border-radius: var(--radius-sm); background: var(--soft); font-size: .9rem; }
+.acct .fleet p { margin: 0 0 .5rem; }
 .fleet__form { display: flex; flex-wrap: wrap; gap: .6rem; align-items: flex-end; margin-bottom: .5rem; }
 .fleet__form .field { flex: 1 1 200px; margin: 0; }
 .fleet__form .form-error { flex-basis: 100%; margin: 0; }
@@ -1061,4 +1062,41 @@ p { margin: 0 0 1em; }
   background-size: auto, auto, cover;
   background-position: center, center, center 65%;
   box-shadow: var(--shadow);
+}
+
+/* ===== Legibilidad: textos secundarios más firmes ===== */
+.section__head p, .contract__aside p, .accordion details p, .svc-big p, .service p, .plan__desc, .step p { color: #3b4658; }
+.logos__title, .hero__stats span, .board__note, .docs-count { color: #3b4658; }
+.svc-big--dark p, .plan--featured .plan__desc, .dfeat p, .fleet .section__head p, .dapp__head p, .req-note--dark small { color: #c9c9d1; }
+.footer { color: #c4c4cc; }
+.device__bar em, .trips li small, .kpis small, .bars i { color: #a8a8b2; }
+#beneficios p { color: #e4e4e7; }
+.phone__row b.star { color: #7a6a00; }
+.bp-status { color: #166534; }
+
+/* ===== Portada oscura con video de taxi de fondo ===== */
+.header { background: rgba(255, 255, 255, .94); backdrop-filter: saturate(180%) blur(12px); box-shadow: 0 1px 0 var(--line), var(--shadow-sm); }
+.hero--video { background: #0c0c0e url("assets/hero-taxi.jpg") center/cover; }
+.hero--video .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+.hero--video .hero__bg::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(12,12,14,.9) 0%, rgba(12,12,14,.72) 45%, rgba(12,12,14,.4) 100%),
+    linear-gradient(180deg, rgba(12,12,14,.35) 0%, rgba(12,12,14,0) 30%, rgba(12,12,14,.55) 100%);
+}
+.hero--video .blob, .hero--video .grid-lines { display: none; }
+.hero--video h1 { color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+.hero--video .hl { background: none; color: var(--yellow); padding: 0; }
+.hero--video .lead { color: #e4e4e7; }
+.hero--video .lead strong { color: #fff; }
+.hero--video .hero__stats strong { color: #fff; }
+.hero--video .hero__stats span { color: #d4d4d8; }
+.hero--video .btn--ghost { color: #fff; border-color: rgba(255,255,255,.55); background: rgba(12,12,14,.25); }
+.hero--video .btn--ghost:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+/* la franja patagónica se une con la portada oscura */
+.hero--video .hero-video::before {
+  background: linear-gradient(180deg, rgba(12,12,14,.85) 0%, rgba(12,12,14,0) 35%), linear-gradient(0deg, rgba(12,12,14,.72) 0%, rgba(12,12,14,.15) 62%);
+}
+@media (max-width: 960px) {
+  .hero--video .hero__bg::after { background: linear-gradient(180deg, rgba(12,12,14,.78) 0%, rgba(12,12,14,.7) 55%, rgba(12,12,14,.6) 100%); }
 }
