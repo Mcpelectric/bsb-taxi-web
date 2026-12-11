@@ -1045,3 +1045,20 @@ p { margin: 0 0 1em; }
   .hero-video { height: 240px; margin-top: 2rem; }
   .hero-video__chips li { font-size: .7rem; padding: .28rem .6rem; }
 }
+
+/* ===== Imagen patagónica difuminada de fondo (Beneficios y llamado final) ===== */
+#beneficios {
+  background:
+    linear-gradient(90deg, rgba(12,12,14,.9) 0%, rgba(12,12,14,.7) 45%, rgba(12,12,14,.35) 100%),
+    linear-gradient(180deg, rgba(12,12,14,.2), rgba(12,12,14,.7)),
+    url("assets/fondo-patagonia.jpg") center 60% / cover no-repeat;
+}
+.cta-band__inner {
+  background-image:
+    radial-gradient(circle at 90% 0%, rgba(255, 255, 255, .45), transparent 40%),
+    linear-gradient(90deg, rgba(255,242,0,.96) 0%, rgba(255,242,0,.88) 50%, rgba(255,242,0,.45) 100%),
+    url("assets/fondo-patagonia.jpg");
+  background-size: auto, auto, cover;
+  background-position: center, center, center 65%;
+  box-shadow: var(--shadow);
+}

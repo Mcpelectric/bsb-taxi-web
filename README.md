@@ -92,4 +92,5 @@ La sección **Conductores** (`#postula`) recibe postulaciones de taxistas con su
 ## 9. Imágenes y video
 
 - `assets/hero-ruta.mp4` (+ `hero-ruta.jpg` de respaldo): video de fondo de la franja al final de la portada. Origen: Pexels, «mountain travel» de Ton Souza (licencia Pexels: uso comercial libre, sin atribución obligatoria). Recortado a 12 s, sin sonido, difuminado y a 640 px para que pese ~64 KB. Si el navegador pide menos movimiento, el video queda en pausa.
+- `assets/fondo-patagonia.jpg`: cuadro difuminado del mismo video, usado de fondo en Beneficios y en el llamado final.
 - `assets/van-personal.*` y `assets/sedan-ejecutivo.*`: fotos de las tarjetas de Servicios. Conviene reemplazarlas por fotos propias de la flota con los mismos nombres de archivo.
