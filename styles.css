@@ -1067,3 +1067,5 @@ p { margin: 0 0 1em; }
 .svc-big__art--photo img { height: 100%; width: auto; display: block; mix-blend-mode: multiply; transition: transform .6s var(--ease); }
 .svc-big:hover .svc-big__art--photo img { transform: translateX(10px) scale(1.03); }
 @media (max-width: 600px) { .svc-big__art--photo { height: 150px; margin-top: 1.2rem; } }
+.svc-big__art--onDark img { mix-blend-mode: normal; filter: drop-shadow(0 0 1px rgba(255,255,255,.35)) drop-shadow(0 10px 22px rgba(255,242,0,.18)); }
+.svc-big__art--onDark::after { content: ""; position: absolute; left: 2rem; width: 300px; max-width: 70%; top: calc(2rem + 170px); height: 18px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,242,0,.22), transparent); pointer-events: none; }
