@@ -14,7 +14,11 @@ const CONFIG = {
   address: "Punta Arenas, Región de Magallanes, Chile",
   // OPCIONAL: URL de un servicio de formularios (ej. Formspree: https://formspree.io/f/XXXXXXX).
   // Si lo dejas vacío, la solicitud se envía por WhatsApp.
-  formEndpoint: ""
+  formEndpoint: "",
+  // OPCIONAL: URL de tu sistema de gestión de flotas que recibe las postulaciones de conductores
+  // (POST multipart/form-data con datos + archivos). Si está vacío, la postulación se envía por WhatsApp
+  // y el conductor adjunta sus documentos en el chat.
+  driverEndpoint: ""
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -411,4 +415,202 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }, { threshold: 0.3 });
   document.querySelectorAll(".dapp__phone").forEach(el => io.observe(el));
+});
+
+/* ---------- Postulación de conductores ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("driverForm");
+  if (!form) return;
+  const errorBox = document.getElementById("driverError");
+  const vehFields = document.getElementById("vehFields");
+  const vehDocs = [...form.querySelectorAll(".doc--veh")];
+  const MAX_MB = 5;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const iso = d => d.toISOString().split("T")[0];
+  const fmt = v => v ? v.split("-").reverse().join("-") : "";
+  form.querySelectorAll('[data-validate="future"]').forEach(i => i.min = iso(today));
+
+  const rut = form.querySelector('[name="rut"]');
+  rut.addEventListener("input", () => { rut.value = formatRut(rut.value); });
+  const patente = form.querySelector('[name="patente"]');
+  patente.addEventListener("input", () => { patente.value = patente.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); });
+
+  const hasVehicle = () => {
+    const v = form.querySelector('[name="vehiculo"]:checked');
+    return !!v && v.value !== "Sin vehículo";
+  };
+
+  const visibleDocs = () => [...form.querySelectorAll(".doc")].filter(d => !d.hidden);
+  const updateMeter = () => {
+    const docs = visibleDocs();
+    const ok = docs.filter(d => d.classList.contains("is-ok")).length;
+    document.getElementById("docsBar").style.width = `${(ok / docs.length) * 100}%`;
+    document.getElementById("docsCount").textContent = `${ok} de ${docs.length} documentos cargados`;
+  };
+
+  // Mostrar/ocultar campos del vehículo
+  form.querySelectorAll('[name="vehiculo"]').forEach(r => r.addEventListener("change", () => {
+    const show = hasVehicle();
+    vehFields.hidden = !show;
+    vehDocs.forEach(d => d.hidden = !show);
+    updateMeter();
+  }));
+
+  // Carga de documentos
+  form.querySelectorAll('.doc input[type="file"]').forEach(input => {
+    const doc = input.closest(".doc");
+    const small = doc.querySelector("small");
+    const hint = small.textContent;
+    input.addEventListener("change", () => {
+      const f = input.files[0];
+      doc.classList.remove("is-ok", "is-invalid");
+      if (!f) { small.textContent = hint; doc.querySelector(".doc__state").textContent = "Subir"; updateMeter(); return; }
+      const okType = /^image\//.test(f.type) || /\.pdf$/i.test(f.name);
+      if (!okType || f.size > MAX_MB * 1024 * 1024) {
+        input.value = "";
+        doc.classList.add("is-invalid");
+        small.textContent = !okType ? "Formato no válido (usa foto o PDF)" : `Archivo muy pesado (máx. ${MAX_MB} MB)`;
+        doc.querySelector(".doc__state").textContent = "Subir";
+      } else {
+        doc.classList.add("is-ok");
+        small.textContent = f.name;
+        doc.querySelector(".doc__state").textContent = "✓ Listo";
+      }
+      updateMeter();
+    });
+  });
+
+  const showError = msg => { errorBox.textContent = msg; errorBox.hidden = false; };
+
+  const validate = () => {
+    errorBox.hidden = true;
+    form.querySelectorAll(".hint").forEach(h => h.remove());
+    form.querySelectorAll(".is-invalid").forEach(el => { if (!el.classList.contains("doc")) el.classList.remove("is-invalid"); });
+    let firstBad = null, msgGeneral = "";
+    const mark = (el, msg) => {
+      el.classList.add("is-invalid");
+      const h = document.createElement("small"); h.className = "hint"; h.textContent = msg;
+      el.insertAdjacentElement("afterend", h);
+      firstBad = firstBad || el;
+    };
+
+    form.querySelectorAll("input:not([type=file]):not([type=radio]):not([type=checkbox]), select").forEach(el => {
+      if (el.closest("[hidden]")) return;
+      const required = el.required || el.hasAttribute("data-veh-required");
+      const v = el.value.trim();
+      if (required && !v) return mark(el, "Este campo es obligatorio");
+      if (!v) return;
+      if (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return mark(el, "Correo no válido");
+      if (el.dataset.validate === "rut" && !isValidRut(v)) return mark(el, "RUT no válido");
+      if (el.dataset.validate === "phone" && v.replace(/\D/g, "").length < 8) return mark(el, "Teléfono no válido");
+      if (el.dataset.validate === "future" && new Date(v + "T00:00:00") < today) return mark(el, "Documento vencido: debe estar al día");
+    });
+
+    if (!form.querySelector('[name="vehiculo"]:checked')) msgGeneral = msgGeneral || "Indica si tienes vehículo propio.";
+
+    const missing = visibleDocs().filter(d => !d.classList.contains("is-ok"));
+    missing.forEach(d => d.classList.add("is-invalid"));
+    if (missing.length) msgGeneral = msgGeneral || `Faltan ${missing.length} documento(s) por subir.`;
+
+    const acepta = form.querySelector('[name="acepta"]');
+    acepta.closest(".check").classList.toggle("is-invalid", !acepta.checked);
+    if (!acepta.checked) msgGeneral = msgGeneral || "Debes aceptar la declaración para enviar.";
+
+    if (firstBad || msgGeneral) {
+      showError(firstBad ? "Revisa los campos marcados en rojo." : msgGeneral);
+      (firstBad || missing[0] || errorBox).scrollIntoView({ behavior: "smooth", block: "center" });
+      return false;
+    }
+    return true;
+  };
+
+  form.addEventListener("input", e => {
+    if (e.target.classList.contains("is-invalid")) {
+      e.target.classList.remove("is-invalid");
+      const h = e.target.nextElementSibling; if (h && h.classList.contains("hint")) h.remove();
+    }
+    if (e.target.name === "acepta") e.target.closest(".check").classList.remove("is-invalid");
+  });
+
+  // Pre-revisión mostrada al conductor
+  const daysLeft = v => Math.round((new Date(v + "T00:00:00") - today) / 86400000);
+  const precheckRows = d => {
+    const rows = [];
+    const docs = visibleDocs();
+    rows.push(["Documentos cargados", `✓ ${docs.length} de ${docs.length}`, ""]);
+    const lic = daysLeft(d.vencLicencia);
+    rows.push(["Licencia profesional", lic <= 30 ? `⚠ vence en ${lic} días` : `✓ vigente hasta ${fmt(d.vencLicencia)}`, lic <= 30 ? "warn" : ""]);
+    if (hasVehicle()) {
+      const rt = daysLeft(d.vencRevision), pc = daysLeft(d.vencPermiso);
+      rows.push(["Revisión técnica", rt <= 30 ? `⚠ vence en ${rt} días` : "✓ al día", rt <= 30 ? "warn" : ""]);
+      rows.push(["Permiso de circulación", pc <= 30 ? `⚠ vence en ${pc} días` : "✓ al día", pc <= 30 ? "warn" : ""]);
+    }
+    return rows;
+  };
+
+  const submitBtn = document.getElementById("driverSubmit");
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    const fd = new FormData(form);
+    const d = {};
+    fd.forEach((v, k) => { if (!(v instanceof File)) d[k] = v; });
+    delete d.acepta;
+    const id = "POST-" + Date.now().toString(36).toUpperCase().slice(-6);
+    fd.append("postulacion", id);
+    const rows = precheckRows(d);
+
+    const docNames = visibleDocs().map(x => x.querySelector("strong").textContent.replace(" *", ""));
+    const msg = [
+      `*Postulación de conductor BSB Taxi* (${id})`, "",
+      `Nombre: ${d.nombre}`, `RUT: ${d.rut}`, `Teléfono: ${d.telefono}`, `Correo: ${d.email}`, `Comuna: ${d.comuna}`, "",
+      `Licencia: ${d.licencia} (vence ${fmt(d.vencLicencia)})`, `Experiencia: ${d.experiencia}`, `Disponibilidad: ${d.disponibilidad}`, `Vehículo: ${d.vehiculo}`,
+      ...(hasVehicle() ? [`Patente: ${d.patente} · ${d.modelo}`, `Revisión técnica vence: ${fmt(d.vencRevision)}`, `Permiso circulación vence: ${fmt(d.vencPermiso)}`] : []),
+      "", "*A continuación adjunto en este chat:*", ...docNames.map(n => `• ${n}`)
+    ].join("\n");
+    const waUrl = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+    const title = document.getElementById("driverSuccessTitle");
+    const successMsg = document.getElementById("driverSuccessMsg");
+    const waBtn = document.getElementById("driverWa");
+
+    if (CONFIG.driverEndpoint) {
+      submitBtn.disabled = true; submitBtn.textContent = "Enviando documentos…";
+      try {
+        const res = await fetch(CONFIG.driverEndpoint, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+        if (!res.ok) throw new Error(res.status);
+      } catch (err) {
+        submitBtn.disabled = false; submitBtn.textContent = "Enviar postulación";
+        showError("No pudimos enviar tu postulación. Inténtalo de nuevo en unos minutos.");
+        return;
+      }
+      submitBtn.disabled = false; submitBtn.textContent = "Enviar postulación";
+      title.textContent = "¡Postulación enviada!";
+      successMsg.innerHTML = "Nuestro sistema revisará y calificará tu documentación. Si calificas, recibirás tu <strong>usuario y contraseña de la app del chofer</strong> en tu correo y WhatsApp.";
+      waBtn.hidden = true;
+    } else {
+      window.open(waUrl, "_blank", "noopener");
+      title.textContent = "¡Postulación lista!";
+      successMsg.innerHTML = "Abrimos WhatsApp con tus datos: presiona <strong>Enviar</strong> y luego <strong>adjunta las fotos de tus documentos</strong> en el mismo chat. Revisaremos tu documentación y, si calificas, te enviaremos tu <strong>usuario para la app del chofer</strong>.";
+      waBtn.href = waUrl; waBtn.hidden = false;
+    }
+
+    document.getElementById("driverId").textContent = id;
+    document.getElementById("precheck").innerHTML = rows.map(([k, v, c]) => `<div><span>${k}</span><b class="${c}">${v}</b></div>`).join("");
+    form.hidden = true;
+    document.getElementById("driverSuccess").hidden = false;
+    document.getElementById("driverSuccess").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  document.getElementById("driverNew").addEventListener("click", () => {
+    form.reset();
+    form.querySelectorAll('.doc input[type="file"]').forEach(i => i.dispatchEvent(new Event("change")));
+    vehFields.hidden = true; vehDocs.forEach(x => x.hidden = true);
+    form.hidden = false;
+    document.getElementById("driverSuccess").hidden = true;
+    updateMeter();
+  });
+
+  updateMeter();
 });

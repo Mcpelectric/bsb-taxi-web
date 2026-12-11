@@ -54,3 +54,13 @@ y entra a http://localhost:5500
 
 Sube los 3 archivos a cualquier hosting estático (Netlify, Vercel, GitHub Pages, Cloudflare Pages
 o el hosting de tu dominio).
+
+## 6. Postulación de conductores
+
+La sección **Conductores** (`#postula`) recibe postulaciones de taxistas con sus documentos.
+
+- **Por defecto:** se abre WhatsApp con los datos del postulante y este adjunta las fotos de sus documentos en el chat.
+- **Conectado al sistema de gestión de flotas:** pon en `CONFIG.driverEndpoint` (en `script.js`) la URL de tu sistema.
+  La página envía un `POST multipart/form-data` con todos los campos y los archivos
+  (`docCedula`, `docLicencia`, `docAntecedentes`, `docHojaVida` y, si tiene vehículo, `docPadron`, `docRevision`, `docPermiso`, `docSoap`).
+  Tu sistema califica la postulación y envía al conductor su usuario de la app.
