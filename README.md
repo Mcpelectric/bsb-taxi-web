@@ -71,12 +71,13 @@ La sección **Conductores** (`#postula`) recibe postulaciones de taxistas con su
   - El ERP solo acepta postulaciones desde las direcciones de `APPLY_ALLOWED_ORIGINS` (por defecto
     `https://bsb-taxi.onrender.com`). Si usas un dominio propio, agrégalo en esa variable del ERP.
 
-## 7. Bolsa de taxis y choferes
+## 7. Bolsa de taxis y choferes y "Mi cuenta"
 
-La sección **Bolsa** (`#bolsa`) muestra los avisos aprobados en el ERP (`CONFIG.erpUrl`):
-
-- **Publicar mi taxi:** el dueño envía los datos del vehículo y sus documentos; BSB lo revisa y lo publica por 30 días.
-- **Busco taxi para manejar:** solo choferes aprobados por BSB, con su RUT y el PIN de la app.
-- **Me interesa:** el interesado deja sus datos (o RUT + PIN si es chofer) y BSB pone en contacto a las partes.
-- En la página no se muestran teléfonos, correos, RUT, patentes ni apellidos.
-- Si `CONFIG.erpUrl` está vacío, la sección y su enlace del menú se ocultan.
+- **Bolsa** (`#bolsa` en `index.html`): muestra los avisos aprobados en el ERP (`CONFIG.erpUrl`). "Publicar mi taxi", "Busco taxi para manejar" y "Me interesa" llevan a **Mi cuenta**.
+- **Mi cuenta** (`mi-cuenta.html` + `cuenta.js`):
+  - **Chofer:** entra con RUT + PIN de la app. Ve su perfil y el vencimiento de su licencia, publica o cierra su aviso, ve los propietarios interesados y los acepta o rechaza, y ve las respuestas de los taxis a los que postuló.
+  - **Propietario:** se registra con su cédula y los documentos de su taxi, BSB lo aprueba y activa su cuenta con RUT + código. Gestiona sus taxis (documentos y alertas de vencimiento), publica avisos y acepta choferes.
+  - Al aceptar una solicitud, ambos ven el teléfono y correo del otro.
+- En la bolsa pública no se muestran teléfonos, correos, RUT, patentes ni apellidos.
+- Si `CONFIG.erpUrl` está vacío, la Bolsa y Mi cuenta se ocultan o muestran un aviso.
+- La sesión se guarda en el navegador (`localStorage`, clave `bsbCuenta`) y dura 12 horas como máximo.

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi cuenta | BSB Taxi – Choferes y propietarios de taxi</title>
+  <meta name="description" content="Portal BSB Taxi para choferes y propietarios de taxi: gestiona tus taxis, documentos y avisos de la bolsa." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230c0c0e'/><text x='50%' y='58%' font-family='Arial' font-weight='900' font-size='24' fill='%23fff200' text-anchor='middle'>BSB</text></svg>" />
+</head>
+<body class="page-cuenta">
+
+  <header class="header is-scrolled" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="BSB Taxi, inicio">
+        <img src="assets/logo-bsb.jpg" alt="BSB Taxi Transporte" class="logo__img" width="154" height="54" />
+        <span class="logo__text">
+          <strong>Transportes Bárbara Miranda</strong>
+          <small>Punta Arenas · Magallanes</small>
+        </span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#bolsa">Bolsa</a>
+        <a href="index.html#postula">Postula como chofer</a>
+        <a href="mi-cuenta.html" class="btn btn--primary nav__cta">Mi cuenta</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="acct" id="cuenta">
+    <div class="container">
+      <p class="acct__offline" id="acctOffline" hidden>El portal no está disponible en este momento. Escríbenos por WhatsApp.</p>
+
+      <!-- ============ ENTRAR ============ -->
+      <section class="acct__view" data-view="auth" hidden>
+        <div class="acct__head">
+          <span class="eyebrow">Mi cuenta BSB</span>
+          <h1>Choferes y propietarios de taxi</h1>
+          <p>Gestiona tus taxis, tus documentos y tus avisos en la bolsa. Cuando aceptas a alguien, ambos ven el contacto del otro.</p>
+        </div>
+        <div class="acct__auth">
+          <div class="board__tabs acct__tabs" role="tablist">
+            <button type="button" data-auth-tab="chofer" class="is-active">🙋 Soy chofer</button>
+            <button type="button" data-auth-tab="propietario">🚕 Soy propietario</button>
+          </div>
+
+          <form class="acct__card" id="loginForm" novalidate>
+            <div class="grid-2">
+              <label class="field"><span>RUT</span><input name="rut" required placeholder="12.345.678-9" autocomplete="username" /></label>
+              <label class="field" data-only="chofer"><span>PIN de la app del chofer</span><input name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" /></label>
+              <label class="field" data-only="propietario" hidden><span>Contraseña</span><input name="clave" type="password" autocomplete="current-password" /></label>
+            </div>
+            <p class="form-error" data-error role="alert" hidden></p>
+            <button type="submit" class="btn btn--dark btn--block btn--lg">Entrar</button>
+            <div class="acct__links" data-only="chofer">
+              <a href="index.html#postula">¿Aún no eres chofer BSB? Postula</a>
+              <a href="index.html#estado-postulacion">¿Ya te aprobamos? Retira tu PIN</a>
+            </div>
+            <div class="acct__links" data-only="propietario" hidden>
+              <a href="#" data-go="register">¿Tienes taxi? Regístrate como propietario</a>
+              <a href="#" data-go="activate">Me aprobaron: activar mi cuenta</a>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ REGISTRO PROPIETARIO ============ -->
+      <section class="acct__view" data-view="register" hidden>
+        <a href="#" class="acct__back" data-go="auth">← Volver</a>
+        <div class="acct__head">
+          <span class="eyebrow">Registro de propietario</span>
+          <h1>Registra tu taxi en BSB</h1>
+          <p>Revisamos tu cédula y los documentos del vehículo. Al aprobarte activas tu cuenta con tu RUT y el código que te damos al final.</p>
+        </div>
+        <form class="acct__card" id="registerForm" novalidate>
+          <h3>Tus datos</h3>
+          <div class="grid-2">
+            <label class="field"><span>Nombre y apellido *</span><input name="nombre" required autocomplete="name" /></label>
+            <label class="field"><span>RUT *</span><input name="rut" required placeholder="12.345.678-9" /></label>
+            <label class="field"><span>Teléfono / WhatsApp *</span><input name="telefono" type="tel" required placeholder="+56 9 1234 5678" autocomplete="tel" /></label>
+            <label class="field"><span>Correo *</span><input name="email" type="email" required autocomplete="email" /></label>
+            <label class="field field--full"><span>Comuna o sector *</span><input name="comuna" required placeholder="Ej: Punta Arenas" /></label>
+          </div>
+          <h3>Tu taxi</h3>
+          <div class="grid-2" data-vehicle-fields></div>
+          <div class="docs" data-vehicle-docs data-with-cedula></div>
+          <div class="hp" aria-hidden="true"><label>No completar <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <label class="check"><input type="checkbox" name="acepta" /><span>Declaro que soy dueño del vehículo o estoy autorizado para ofrecerlo, y autorizo a BSB Taxi a revisar mis documentos. *</span></label>
+          <p class="form-error" data-error role="alert" hidden></p>
+          <button type="submit" class="btn btn--dark btn--block btn--lg">Enviar registro</button>
+        </form>
+        <div class="acct__card acct__done" id="registerDone" hidden></div>
+      </section>
+
+      <!-- ============ ACTIVAR CUENTA ============ -->
+      <section class="acct__view" data-view="activate" hidden>
+        <a href="#" class="acct__back" data-go="auth">← Volver</a>
+        <div class="acct__head">
+          <span class="eyebrow">Activar cuenta</span>
+          <h1>Activa tu cuenta de propietario</h1>
+          <p>Usa tu RUT y el código que recibiste al registrarte (BSB-XXXXXX).</p>
+        </div>
+        <form class="acct__card" id="activateForm" novalidate>
+          <div class="grid-2">
+            <label class="field"><span>RUT</span><input name="rut" required placeholder="12.345.678-9" /></label>
+            <label class="field"><span>Código</span><input name="code" required placeholder="BSB-XXXXXX" maxlength="10" autocomplete="off" /></label>
+            <label class="field" data-pw hidden><span>Elige tu contraseña</span><input name="password" type="password" autocomplete="new-password" minlength="8" /></label>
+            <label class="field" data-pw hidden><span>Repite la contraseña</span><input name="password2" type="password" autocomplete="new-password" /></label>
+          </div>
+          <p class="acct__info" data-info hidden></p>
+          <p class="form-error" data-error role="alert" hidden></p>
+          <button type="submit" class="btn btn--dark btn--block btn--lg">Consultar</button>
+        </form>
+      </section>
+
+      <!-- ============ PANEL ============ -->
+      <section class="acct__view" data-view="panel" hidden>
+        <div class="acct__bar">
+          <div><span class="eyebrow" id="panelRole"></span><h1 id="panelName"></h1></div>
+          <button type="button" class="btn btn--ghost" id="logoutBtn">Cerrar sesión</button>
+        </div>
+        <div class="acct__flash" id="panelFlash" hidden></div>
+        <div class="acct__pending" id="pendingInterest" hidden></div>
+        <ul class="acct__alerts" id="panelAlerts" hidden></ul>
+        <div id="panelBody"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer footer--slim">
+    <div class="container footer__bottom">
+      <p>© <span id="year"></span> BSB Taxi – Transportes Bárbara Miranda · <a href="index.html">Volver al inicio</a></p>
+    </div>
+  </footer>
+
+  <a href="#" class="wa-float js-whatsapp-link" aria-label="Escríbenos por WhatsApp" target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6S22.1 26.4 16 26.4zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+  </a>
+
+  <script src="script.js"></script>
+  <script src="cuenta.js"></script>
+</body>
+</html>
