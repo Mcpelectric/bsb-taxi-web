@@ -82,3 +82,9 @@ La sección **Conductores** (`#postula`) recibe postulaciones de taxistas con su
 - En la bolsa pública no se muestran teléfonos, correos, RUT, patentes ni apellidos.
 - Si `CONFIG.erpUrl` está vacío, la Bolsa y Mi cuenta se ocultan o muestran un aviso.
 - La sesión se guarda en el navegador (`localStorage`, clave `bsbCuenta`) y dura 12 horas como máximo.
+
+## 8. Solicitudes de convenio
+
+- El formulario **Contratar convenio** envía la solicitud al ERP (`CONFIG.erpUrl`, sección *Convenios*) y muestra el código `BSB-XXXXXX` que entrega el ERP. El botón "Avisar también por WhatsApp" sigue disponible.
+- Si el ERP no responde, o `CONFIG.erpUrl` está vacío, se usa el flujo anterior: se abre WhatsApp con la solicitud (o se envía a `CONFIG.formEndpoint`, si está configurado).
+- La tarjeta **"¿Ya enviaste tu solicitud?"** (`#estado-convenio`) consulta el estado con el RUT de la empresa y el código. Cuando BSB la crea como cliente, la empresa elige ahí su usuario y contraseña para el portal de empresas del ERP.

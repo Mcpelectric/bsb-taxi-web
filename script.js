@@ -274,7 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!validateStep(current)) return;
 
     const d = getData();
-    const id = "BSB-" + Date.now().toString(36).toUpperCase().slice(-6);
+    let id = "BSB-" + Date.now().toString(36).toUpperCase().slice(-6);
     const message = buildMessage(d, id);
     const waUrl = `${waBase}?text=${encodeURIComponent(message)}`;
     const mailUrl = `mailto:${CONFIG.email}?subject=${encodeURIComponent(`Solicitud de convenio ${id} – ${d.razonSocial}`)}&body=${encodeURIComponent(message.replace(/\*/g, ""))}`;
@@ -283,7 +283,34 @@ document.addEventListener("DOMContentLoaded", () => {
     const successWa = document.getElementById("successWhatsapp");
     successWa.href = waUrl;
 
-    if (CONFIG.formEndpoint) {
+    // 1) Con el ERP conectado, la solicitud queda guardada en "Convenios" y el código lo da el ERP.
+    let savedInErp = false;
+    if (CONFIG.erpUrl) {
+      submitBtn.disabled = true; submitBtn.textContent = "Enviando…";
+      try {
+        const res = await fetch(CONFIG.erpUrl + "/api/public/convenio-requests", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ ...d, acepta: true })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.code) { savedInErp = true; id = data.code; }
+        else if ([400, 409, 429].includes(res.status)) {
+          submitBtn.disabled = false; submitBtn.textContent = "Enviar solicitud";
+          showError(data.message || "Revisa los datos de la solicitud.");
+          return;
+        }
+      } catch (err) { /* sin conexión con el ERP: seguimos por WhatsApp */ }
+      submitBtn.disabled = false; submitBtn.textContent = "Enviar solicitud";
+    }
+
+    if (savedInErp) {
+      const msg2 = buildMessage(d, id);
+      successWa.href = `${waBase}?text=${encodeURIComponent(msg2)}`;
+      successWa.textContent = "Avisar también por WhatsApp";
+      success.querySelector("h3").textContent = "¡Solicitud enviada!";
+      successText.innerHTML = `Tu número de solicitud es <strong>${esc(id)}</strong>. <strong>Guárdalo</strong>: con el RUT de tu empresa y este código consultas el estado y, cuando el convenio esté listo, activas el acceso al portal.<br />Un ejecutivo te contactará en menos de 24 horas hábiles.`;
+    } else if (CONFIG.formEndpoint) {
       submitBtn.disabled = true; submitBtn.textContent = "Enviando…";
       try {
         const res = await fetch(CONFIG.formEndpoint, {
@@ -745,4 +772,58 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   load();
+});
+
+/* ============ SOLICITUD DE CONVENIO: ESTADO Y ACTIVACIÓN DEL ACCESO DE LA EMPRESA ============ */
+document.addEventListener("DOMContentLoaded", () => {
+  const card = document.getElementById("estado-convenio");
+  if (!card || !CONFIG.erpUrl) return;
+  card.hidden = false;
+  const form = document.getElementById("convenioStatusForm");
+  const f = form.elements;
+  const errEl = form.querySelector("[data-error]");
+  const result = card.querySelector("[data-result]");
+  const act = form.querySelector("[data-activate]");
+  const btn = form.querySelector('[type="submit"]');
+  const esc = (t) => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const err = (m) => { errEl.textContent = m; errEl.hidden = !m; };
+  f.rut.addEventListener("input", () => { f.rut.value = formatRut(f.rut.value); act.hidden = true; btn.textContent = "Consultar"; });
+  f.code.addEventListener("input", () => { f.code.value = f.code.value.toUpperCase(); act.hidden = true; btn.textContent = "Consultar"; });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault(); err(""); result.hidden = true;
+    if (!isValidRut(f.rut.value)) return err("Revisa el RUT de la empresa.");
+    if (f.code.value.replace(/^BSB-/, "").length < 6) return err("Revisa el código de solicitud.");
+    const activating = !act.hidden;
+    if (activating) {
+      if (!/^[A-Za-z0-9._-]{3,40}$/.test(f.username.value.trim())) return err("El usuario debe tener de 3 a 40 letras o números, sin espacios.");
+      if (f.password.value.length < 8) return err("La contraseña debe tener al menos 8 caracteres.");
+      if (f.password.value !== f.password2.value) return err("Las contraseñas no coinciden.");
+    }
+    const label = btn.textContent; btn.disabled = true; btn.textContent = "Consultando…";
+    try {
+      const res = await fetch(CONFIG.erpUrl + "/api/public/convenio-requests/activate", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ rut: f.rut.value, code: f.code.value, username: activating ? f.username.value.trim() : "", password: activating ? f.password.value : "" })
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) { err(d.message || "No pudimos consultar tu solicitud."); return; }
+      if (d.state === "ready") {
+        act.hidden = false;
+        if (!f.username.value) f.username.value = d.suggestedUsername || "";
+        btn.textContent = "Activar acceso";
+        result.innerHTML = `<p>${esc(d.message)}</p>`; result.hidden = false;
+        return;
+      }
+      act.hidden = true; btn.textContent = "Consultar";
+      result.innerHTML = `<p>${esc(d.message)}</p>` + (d.state === "active"
+        ? `<a class="btn btn--primary btn--block" href="${esc(CONFIG.erpUrl)}/" target="_blank" rel="noopener">Entrar al portal de empresas</a>` : "");
+      result.hidden = false;
+      if (d.state === "active") { f.password.value = ""; f.password2.value = ""; }
+    } catch (ex) {
+      err("No pudimos conectar con el sistema. Inténtalo de nuevo en unos minutos.");
+    } finally {
+      btn.disabled = false;
+      if (btn.textContent === "Consultando…") btn.textContent = label;
+    }
+  });
 });

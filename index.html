@@ -735,6 +735,23 @@
             <strong>¿Prefieres hablar con alguien?</strong>
             <a href="#" class="js-whatsapp-link">Escríbenos por WhatsApp</a>
           </div>
+
+          <div class="status-card" id="estado-convenio" hidden>
+            <h3>¿Ya enviaste tu solicitud?</h3>
+            <p>Consulta su estado y, cuando tu convenio esté listo, <strong>activa el acceso de tu empresa</strong> al portal para pedir viajes.</p>
+            <form id="convenioStatusForm" novalidate>
+              <label class="field"><span>RUT de la empresa</span><input name="rut" required placeholder="76.123.456-7" /></label>
+              <label class="field"><span>Código de solicitud</span><input name="code" required placeholder="BSB-XXXXXX" autocomplete="off" maxlength="10" /></label>
+              <div data-activate hidden>
+                <label class="field"><span>Usuario para el portal</span><input name="username" autocomplete="username" maxlength="40" /></label>
+                <label class="field"><span>Contraseña (mínimo 8 caracteres)</span><input name="password" type="password" autocomplete="new-password" /></label>
+                <label class="field"><span>Repite la contraseña</span><input name="password2" type="password" autocomplete="new-password" /></label>
+              </div>
+              <p class="form-error" data-error role="alert" hidden></p>
+              <button type="submit" class="btn btn--dark btn--block">Consultar</button>
+            </form>
+            <div class="status-result" data-result hidden></div>
+          </div>
         </aside>
 
         <div class="form-card reveal">
@@ -749,6 +766,7 @@
           </ol>
 
           <form id="contractForm" novalidate>
+            <div class="hp" aria-hidden="true"><label>No completar <input name="website" tabindex="-1" autocomplete="off" /></label></div>
             <!-- Paso 1 -->
             <fieldset class="fstep is-active" data-step="1">
               <legend>Datos de la empresa</legend>
