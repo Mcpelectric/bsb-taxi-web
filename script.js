@@ -15,10 +15,10 @@ const CONFIG = {
   // OPCIONAL: URL de un servicio de formularios (ej. Formspree: https://formspree.io/f/XXXXXXX).
   // Si lo dejas vacío, la solicitud se envía por WhatsApp.
   formEndpoint: "",
-  // OPCIONAL: URL de tu sistema de gestión de flotas que recibe las postulaciones de conductores
-  // (POST multipart/form-data con datos + archivos). Si está vacío, la postulación se envía por WhatsApp
-  // y el conductor adjunta sus documentos en el chat.
-  driverEndpoint: ""
+  // Dirección del sistema BSB Taxi ERP (sin "/" al final). Recibe las postulaciones de conductores,
+  // las califica y entrega el PIN de la app del chofer cuando el administrador las aprueba.
+  // Si está vacío, la postulación se envía por WhatsApp y el conductor adjunta sus documentos en el chat.
+  erpUrl: "https://bsb-taxi-erp.onrender.com"
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -558,7 +558,7 @@ document.addEventListener("DOMContentLoaded", () => {
     fd.forEach((v, k) => { if (!(v instanceof File)) d[k] = v; });
     delete d.acepta;
     const id = "POST-" + Date.now().toString(36).toUpperCase().slice(-6);
-    fd.append("postulacion", id);
+    if (!CONFIG.erpUrl) fd.append("postulacion", id);
     const rows = precheckRows(d);
 
     const docNames = visibleDocs().map(x => x.querySelector("strong").textContent.replace(" *", ""));
@@ -575,28 +575,44 @@ document.addEventListener("DOMContentLoaded", () => {
     const successMsg = document.getElementById("driverSuccessMsg");
     const waBtn = document.getElementById("driverWa");
 
-    if (CONFIG.driverEndpoint) {
+    let shownId = id;
+    const codeNote = document.getElementById("driverCodeNote");
+    if (CONFIG.erpUrl) {
       submitBtn.disabled = true; submitBtn.textContent = "Enviando documentos…";
+      let data = {};
       try {
-        const res = await fetch(CONFIG.driverEndpoint, { method: "POST", body: fd, headers: { Accept: "application/json" } });
-        if (!res.ok) throw new Error(res.status);
+        const res = await fetch(CONFIG.erpUrl + "/api/public/driver-applications", { method: "POST", body: fd, headers: { Accept: "application/json" } });
+        data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          submitBtn.disabled = false; submitBtn.textContent = "Enviar postulación";
+          showError(data.message || "No pudimos enviar tu postulación. Inténtalo de nuevo en unos minutos.");
+          return;
+        }
       } catch (err) {
         submitBtn.disabled = false; submitBtn.textContent = "Enviar postulación";
-        showError("No pudimos enviar tu postulación. Inténtalo de nuevo en unos minutos.");
+        showError("No pudimos conectar con el sistema. Revisa tu conexión e inténtalo de nuevo en unos minutos.");
         return;
       }
       submitBtn.disabled = false; submitBtn.textContent = "Enviar postulación";
+      shownId = data.code;
       title.textContent = "¡Postulación enviada!";
-      successMsg.innerHTML = "Nuestro sistema revisará y calificará tu documentación. Si calificas, recibirás tu <strong>usuario y contraseña de la app del chofer</strong> en tu correo y WhatsApp.";
+      const verdict = {
+        apto: "Tu documentación está <strong>completa y vigente</strong>. Un administrador revisará tus documentos y, al aprobarte, podrás retirar tu <strong>PIN para la app del chofer</strong>.",
+        revisar: "Recibimos tu documentación. Algún documento <strong>vence pronto</strong>: un administrador la revisará antes de aprobarte.",
+        no_apto: "Recibimos tu postulación, pero <strong>hay documentos vencidos o faltantes</strong>. Un administrador la revisará; si es necesario te pediremos actualizarlos."
+      };
+      successMsg.innerHTML = verdict[data.score] || verdict.revisar;
+      codeNote.hidden = false;
       waBtn.hidden = true;
     } else {
+      codeNote.hidden = true;
       window.open(waUrl, "_blank", "noopener");
       title.textContent = "¡Postulación lista!";
       successMsg.innerHTML = "Abrimos WhatsApp con tus datos: presiona <strong>Enviar</strong> y luego <strong>adjunta las fotos de tus documentos</strong> en el mismo chat. Revisaremos tu documentación y, si calificas, te enviaremos tu <strong>usuario para la app del chofer</strong>.";
       waBtn.href = waUrl; waBtn.hidden = false;
     }
 
-    document.getElementById("driverId").textContent = id;
+    document.getElementById("driverId").textContent = shownId;
     document.getElementById("precheck").innerHTML = rows.map(([k, v, c]) => `<div><span>${k}</span><b class="${c}">${v}</b></div>`).join("");
     form.hidden = true;
     document.getElementById("driverSuccess").hidden = false;
@@ -613,4 +629,50 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   updateMeter();
+});
+
+
+/* ============ CONSULTA DE POSTULACIÓN Y RETIRO DE PIN ============ */
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("statusForm");
+  if (!form) return;
+  const card = document.getElementById("estado-postulacion");
+  if (!CONFIG.erpUrl) { card.hidden = true; return; }
+  const err = document.getElementById("statusError");
+  const out = document.getElementById("statusResult");
+  const btn = document.getElementById("statusSubmit");
+  const rutIn = form.elements.rut, codeIn = form.elements.code;
+  rutIn.addEventListener("input", () => { rutIn.value = formatRut(rutIn.value); });
+  codeIn.addEventListener("input", () => { codeIn.value = codeIn.value.toUpperCase().replace(/[^A-Z0-9-]/g, ""); });
+  const esc = (t) => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    err.hidden = true; out.hidden = true;
+    if (!isValidRut(rutIn.value)) { err.textContent = "Revisa tu RUT."; err.hidden = false; return; }
+    if (codeIn.value.replace("BSB-", "").length < 6) { err.textContent = "Escribe tu código de postulación (ej. BSB-7K2M9Q)."; err.hidden = false; return; }
+    btn.disabled = true; btn.textContent = "Consultando…";
+    try {
+      const res = await fetch(CONFIG.erpUrl + "/api/public/driver-applications/status", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ rut: rutIn.value, code: codeIn.value })
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) { err.textContent = d.message || "No pudimos consultar tu postulación."; err.hidden = false; return; }
+      const cls = { pending: "is-pending", approved: "is-ok", rejected: "is-bad" }[d.applicationStatus] || "";
+      let html = `<span class="status-badge ${cls}">${esc(d.statusLabel)}</span><p>${esc(d.message)}</p>`;
+      if (d.pin) {
+        html += `<div class="pin-box"><small>Tu nombre en la app</small><strong>${esc(d.driverName)}</strong><small>Tu PIN</small><b class="pin">${esc(d.pin)}</b></div>`;
+      }
+      if (d.appUrl && d.applicationStatus === "approved") {
+        html += `<a class="btn btn--primary btn--block" href="${esc(d.appUrl)}" target="_blank" rel="noopener">Abrir la app del chofer</a>`;
+      }
+      out.innerHTML = html; out.hidden = false;
+      if (d.pin) form.reset();
+    } catch (ex) {
+      err.textContent = "No pudimos conectar con el sistema. Inténtalo de nuevo en unos minutos."; err.hidden = false;
+    } finally {
+      btn.disabled = false; btn.textContent = "Consultar";
+    }
+  });
 });

@@ -521,13 +521,13 @@
         <div class="section__head reveal">
           <span class="eyebrow">Trabaja con nosotros</span>
           <h2>Postula como conductor de BSB Taxi</h2>
-          <p>¿Eres taxista con licencia profesional y tus documentos al día? Envía tu postulación, nuestro sistema la revisa y, si calificas, te enviamos tu usuario para la app del chofer.</p>
+          <p>¿Eres taxista con licencia profesional y tus documentos al día? Envía tu postulación, nuestro sistema la revisa y, si calificas, retiras aquí mismo tu usuario y PIN para la app del chofer.</p>
         </div>
 
         <ol class="apply-steps reveal">
           <li><span>1</span><div><strong>Postula en línea</strong><small>Completa tus datos y sube tus documentos.</small></div></li>
           <li><span>2</span><div><strong>Revisión y calificación</strong><small>El sistema valida vigencia y documentación.</small></div></li>
-          <li><span>3</span><div><strong>Recibe tu usuario</strong><small>Te llega por correo y WhatsApp.</small></div></li>
+          <li><span>3</span><div><strong>Retira tu PIN</strong><small>Con tu RUT y código, en “¿Ya postulaste?”.</small></div></li>
           <li><span>4</span><div><strong>Abre la app y maneja</strong><small>Recibe viajes de empresas en convenio.</small></div></li>
         </ol>
 
@@ -548,6 +548,18 @@
             <div class="req-note req-note--dark">
               <strong>🔐 Tus datos están protegidos</strong>
               <small>Tu información solo se usa para evaluar tu postulación.</small>
+            </div>
+
+            <div class="status-card" id="estado-postulacion">
+              <h3>¿Ya postulaste?</h3>
+              <p>Consulta tu estado y, si fuiste aprobado, retira tu <strong>PIN para la app del chofer</strong>.</p>
+              <form id="statusForm" novalidate>
+                <label class="field"><span>RUT</span><input name="rut" required placeholder="12.345.678-9" data-validate="rut" /></label>
+                <label class="field"><span>Código de postulación</span><input name="code" required placeholder="BSB-XXXXXX" autocomplete="off" maxlength="10" /></label>
+                <p class="form-error" id="statusError" role="alert" hidden></p>
+                <button type="submit" class="btn btn--dark btn--block" id="statusSubmit">Consultar</button>
+              </form>
+              <div class="status-result" id="statusResult" hidden></div>
             </div>
           </aside>
 
@@ -630,6 +642,8 @@
                 <small class="docs-count" id="docsCount">0 de 4 documentos cargados</small>
               </fieldset>
 
+              <div class="hp" aria-hidden="true"><label>No completar <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+
               <label class="check">
                 <input type="checkbox" name="acepta" required />
                 <span>Declaro que la información y los documentos son verídicos y autorizo a BSB Taxi – Transportes Bárbara Miranda a revisarlos para evaluar mi postulación. *</span>
@@ -647,7 +661,8 @@
                 <svg viewBox="0 0 24 24" width="40" height="40"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
               <h3 id="driverSuccessTitle">¡Postulación enviada!</h3>
-              <p>Tu número de postulación es <strong id="driverId"></strong>.</p>
+              <p>Tu código de postulación es <strong id="driverId" class="code-pill"></strong></p>
+              <p class="success__note" id="driverCodeNote" hidden>📌 <strong>Guarda este código</strong> (sácale una foto). Con tu RUT y este código consultas tu estado y retiras tu PIN en <a href="#estado-postulacion">“¿Ya postulaste?”</a>.</p>
               <div class="precheck" id="precheck"></div>
               <p class="success__msg" id="driverSuccessMsg"></p>
               <div class="success__actions">
@@ -879,7 +894,7 @@
           </details>
           <details class="reveal">
             <summary>Soy taxista, ¿cómo me sumo a BSB Taxi?</summary>
-            <p>Completa la <a href="#postula" style="color:var(--ink);font-weight:700;text-decoration:underline">postulación de conductores</a> con tus documentos al día. Nuestro sistema revisa tu documentación y, si calificas, te enviamos tu usuario para ingresar a la app del chofer.</p>
+            <p>Completa la <a href="#postula" style="color:var(--ink);font-weight:700;text-decoration:underline">postulación de conductores</a> con tus documentos al día. Nuestro sistema revisa tu documentación y, cuando te aprobamos, retiras tu PIN en la sección “¿Ya postulaste?” con tu RUT y tu código de postulación.</p>
           </details>
         </div>
       </div>

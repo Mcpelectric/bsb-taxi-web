@@ -60,7 +60,13 @@ o el hosting de tu dominio).
 La sección **Conductores** (`#postula`) recibe postulaciones de taxistas con sus documentos.
 
 - **Por defecto:** se abre WhatsApp con los datos del postulante y este adjunta las fotos de sus documentos en el chat.
-- **Conectado al sistema de gestión de flotas:** pon en `CONFIG.driverEndpoint` (en `script.js`) la URL de tu sistema.
-  La página envía un `POST multipart/form-data` con todos los campos y los archivos
-  (`docCedula`, `docLicencia`, `docAntecedentes`, `docHojaVida` y, si tiene vehículo, `docPadron`, `docRevision`, `docPermiso`, `docSoap`).
-  Tu sistema califica la postulación y envía al conductor su usuario de la app.
+- **Conectado al BSB Taxi ERP:** pon en `CONFIG.erpUrl` (en `script.js`) la dirección del ERP, sin `/` al final
+  (ej. `https://bsb-taxi-erp.onrender.com`).
+  - La página envía la postulación con sus documentos a `POST /api/public/driver-applications`. El ERP la califica
+    (Apto / Revisar / No apto) y devuelve un **código de postulación** (`BSB-XXXXXX`) que se le muestra al conductor.
+  - El administrador revisa los documentos en la pestaña **Postulaciones** del ERP y aprueba con un clic: se crea el
+    chofer (y su móvil si tiene taxi o van propia).
+  - En **“¿Ya postulaste?”** el conductor escribe su RUT y su código: ve su estado y, si fue aprobado, su **PIN** (una
+    sola vez) y el enlace a la app del chofer.
+  - El ERP solo acepta postulaciones desde las direcciones de `APPLY_ALLOWED_ORIGINS` (por defecto
+    `https://bsb-taxi.onrender.com`). Si usas un dominio propio, agrégalo en esa variable del ERP.
