@@ -8,62 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261211" />
+  <link rel="stylesheet" href="styles.css?v=20261211b" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230c0c0e'/><text x='50%' y='58%' font-family='Arial' font-weight='900' font-size='24' fill='%23fff200' text-anchor='middle'>BSB</text></svg>" />
 </head>
 <body>
-  <!-- Ilustraciones de la flota BSB (se reutilizan con <use href="#veh-...">) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="g-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3f3"/><stop offset="1" stop-color="#6f8aa3"/></linearGradient>
-      <linearGradient id="g-body-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b31"/><stop offset=".55" stop-color="#121215"/><stop offset="1" stop-color="#050506"/></linearGradient>
-      <linearGradient id="g-body-white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#eef0f3"/><stop offset="1" stop-color="#c9ced6"/></linearGradient>
-      <radialGradient id="g-rim"><stop offset="0" stop-color="#f4f4f5"/><stop offset=".7" stop-color="#a1a1aa"/><stop offset="1" stop-color="#52525b"/></radialGradient>
-      <symbol id="veh-wheel" viewBox="-22 -22 44 44">
-        <circle r="21" fill="#0b0b0d"/><circle r="17" fill="#1d1d22"/><circle r="11.5" fill="url(#g-rim)"/>
-        <g stroke="#52525b" stroke-width="2.4" stroke-linecap="round"><path d="M0-10V10M-10 0H10M-7-7L7 7M7-7L-7 7"/></g>
-        <circle r="3.6" fill="#27272a"/>
-      </symbol>
-      <!-- Taxi sedán: carrocería negra y techo amarillo, como los taxis de Punta Arenas -->
-      <symbol id="veh-sedan" viewBox="0 0 320 130">
-        <ellipse cx="162" cy="122" rx="146" ry="6" fill="#0c0c0e" opacity=".18"/>
-        <path d="M18 94c0-14 6-22 20-24l56-6 24-24c6-6 14-9 24-9h58c12 0 22 4 30 12l22 21 30 5c14 2 20 10 20 22v8c0 4-3 6-7 6h-25a26 26 0 0 0-52 0H102a26 26 0 0 0-52 0H25c-4 0-7-3-7-7z" fill="url(#g-body-dark)"/>
-        <path d="M120 38c6-5 13-7 22-7h58c10 0 18 3 25 9l-2 2H122z" fill="#fff200"/>
-        <path d="M100 64l22-21c4-4 9-6 16-6h21v27zM166 37h32c9 0 16 3 22 9l18 18h-72z" fill="url(#g-glass)"/>
-        <path d="M128 44l14-0-14 14zM176 40h12l-20 20h-2z" fill="#fff" opacity=".35"/>
-        <rect x="159" y="37" width="7" height="27" fill="#121215"/>
-        <path d="M30 78h268" stroke="#fff200" stroke-width="5"/>
-        <path d="M163 66v38M106 66c-2 12-2 26 0 38M222 66v30" stroke="#000" stroke-opacity=".55" stroke-width="1.4" fill="none"/>
-        <rect x="140" y="70" width="12" height="3" rx="1.5" fill="#a1a1aa"/><rect x="200" y="70" width="12" height="3" rx="1.5" fill="#a1a1aa"/>
-        <path d="M234 58h9c3 0 4 3 2 5l-4 3h-7z" fill="#121215"/>
-        <path d="M288 74h10c4 0 6 3 6 7h-12c-3 0-4-4-4-7z" fill="#fef9c3"/><path d="M300 92h4v6h-6z" fill="#f59e0b"/>
-        <path d="M18 80h8v10h-8z" fill="#dc2626"/>
-        <rect x="150" y="17" width="44" height="14" rx="3.5" fill="#fff200" stroke="#0c0c0e" stroke-width="1.5"/>
-        <text x="172" y="27.5" font-size="8.5" font-family="Arial, sans-serif" font-weight="900" text-anchor="middle" fill="#0c0c0e">BSB TAXI</text>
-        <text x="132" y="96" font-size="9" font-family="Arial, sans-serif" font-weight="900" text-anchor="middle" fill="#fff200" letter-spacing=".5">BSB</text>
-        <g class="veh-wheel"><use href="#veh-wheel" x="54" y="82" width="44" height="44"/></g>
-        <g class="veh-wheel"><use href="#veh-wheel" x="224" y="82" width="44" height="44"/></g>
-      </symbol>
-      <!-- Van de transporte de personal -->
-      <symbol id="veh-van" viewBox="0 0 340 140">
-        <ellipse cx="172" cy="132" rx="156" ry="6" fill="#0c0c0e" opacity=".18"/>
-        <path d="M20 108V40c0-10 6-16 16-16h204c13 0 23 5 30 15l30 35c12 2 20 10 20 22v14c0 4-3 6-7 6h-23a25 25 0 0 0-50 0H106a25 25 0 0 0-50 0H27c-4 0-7-2-7-6z" fill="url(#g-body-white)" stroke="#d4d4d8" stroke-width="1"/>
-        <path d="M248 32h14c4 0 8 2 11 6l23 30h-48z" fill="url(#g-glass)"/>
-        <g fill="url(#g-glass)"><rect x="36" y="34" width="42" height="28" rx="4"/><rect x="86" y="34" width="42" height="28" rx="4"/><rect x="136" y="34" width="42" height="28" rx="4"/><rect x="186" y="34" width="48" height="28" rx="4"/></g>
-        <path d="M44 36l10 0-14 22v-14zM144 36h10l-14 22v-14z" fill="#fff" opacity=".35"/>
-        <path d="M20 74h300v12H20z" fill="#fff200"/><path d="M20 86h300v3H20z" fill="#0c0c0e"/>
-        <path d="M182 34v40M240 30v44M182 89v29M240 89v29" stroke="#a1a1aa" stroke-width="1.4"/>
-        <text x="132" y="84" font-size="10" font-family="Arial, sans-serif" font-weight="900" text-anchor="middle" fill="#0c0c0e" letter-spacing="1">BSB TAXI</text>
-        <text x="174" y="107" font-size="8" font-family="Arial, sans-serif" font-weight="800" text-anchor="middle" fill="#3f3f46" letter-spacing=".6">TRANSPORTE DE PERSONAL</text>
-        <rect x="252" y="78" width="12" height="3" rx="1.5" fill="#71717a"/>
-        <path d="M296 62h8c3 0 4 3 2 5l-4 3h-6z" fill="#3f3f46"/>
-        <path d="M308 90h10c2 0 2 6 0 8h-10z" fill="#fef9c3"/>
-        <path d="M20 44h6v22h-6z" fill="#dc2626"/>
-        <g class="veh-wheel"><use href="#veh-wheel" x="57" y="92" width="48" height="48"/></g>
-        <g class="veh-wheel"><use href="#veh-wheel" x="243" y="92" width="48" height="48"/></g>
-      </symbol>
-    </defs>
-  </svg>
 
 
   <!-- ============ HEADER ============ -->
@@ -169,17 +117,18 @@
         </div>
       </div>
 
-      <!-- Ruta con la flota BSB -->
-      <div class="hero-road" aria-hidden="true">
-        <svg class="hero-road__hills" viewBox="0 0 1440 160" preserveAspectRatio="none">
-          <path d="M0 160V96l90-44 70 30 110-62 90 58 80-28 120 70 90-50 110 46 100-64 120 72 90-34 100 40 80-30 90 26v96z" fill="#e7e7e2"/>
-          <path d="M0 160v-34l120-30 140 36 160-46 150 44 170-36 160 40 180-42 160 38 200-30v108z" fill="#d6d6cf"/>
-        </svg>
-        <div class="hero-road__lane">
-          <div class="hero-road__fleet">
-            <figure class="veh veh--van"><svg viewBox="0 0 340 140"><use href="#veh-van"/></svg><figcaption>Van de personal · hasta 15 pasajeros</figcaption></figure>
-            <figure class="veh veh--sedan"><svg viewBox="0 0 320 130"><use href="#veh-sedan"/></svg><figcaption>Taxi ejecutivo · hasta 4 pasajeros</figcaption></figure>
-          </div>
+      <!-- Franja con video de fondo (Pexels, uso libre) -->
+      <div class="hero-video">
+        <video class="hero-video__media" autoplay muted loop playsinline preload="metadata" poster="assets/hero-ruta.jpg" aria-hidden="true" tabindex="-1">
+          <source src="assets/hero-ruta.mp4" type="video/mp4" />
+        </video>
+        <div class="container hero-video__content">
+          <p class="hero-video__title">Flota propia, <span>24/7 en Punta Arenas y Magallanes</span></p>
+          <ul class="hero-video__chips">
+            <li>Van de personal · hasta 15 pasajeros</li>
+            <li>Taxi ejecutivo · hasta 4 pasajeros</li>
+            <li>GPS en tiempo real</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -1061,6 +1010,6 @@
     <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6S22.1 26.4 16 26.4zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
   </a>
 
-  <script src="script.js?v=20261211"></script>
+  <script src="script.js?v=20261211b"></script>
 </body>
 </html>

@@ -88,3 +88,8 @@ La sección **Conductores** (`#postula`) recibe postulaciones de taxistas con su
 - El formulario **Contratar convenio** envía la solicitud al ERP (`CONFIG.erpUrl`, sección *Convenios*) y muestra el código `BSB-XXXXXX` que entrega el ERP. El botón "Avisar también por WhatsApp" sigue disponible.
 - Si el ERP no responde, o `CONFIG.erpUrl` está vacío, se usa el flujo anterior: se abre WhatsApp con la solicitud (o se envía a `CONFIG.formEndpoint`, si está configurado).
 - La tarjeta **"¿Ya enviaste tu solicitud?"** (`#estado-convenio`) consulta el estado con el RUT de la empresa y el código. Cuando BSB la crea como cliente, la empresa elige ahí su usuario y contraseña para el portal de empresas del ERP.
+
+## 9. Imágenes y video
+
+- `assets/hero-ruta.mp4` (+ `hero-ruta.jpg` de respaldo): video de fondo de la franja al final de la portada. Origen: Pexels, «mountain travel» de Ton Souza (licencia Pexels: uso comercial libre, sin atribución obligatoria). Recortado a 12 s, sin sonido, difuminado y a 640 px para que pese ~64 KB. Si el navegador pide menos movimiento, el video queda en pausa.
+- `assets/van-personal.*` y `assets/sedan-ejecutivo.*`: fotos de las tarjetas de Servicios. Conviene reemplazarlas por fotos propias de la flota con los mismos nombres de archivo.

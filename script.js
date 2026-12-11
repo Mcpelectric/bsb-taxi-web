@@ -827,3 +827,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+/* ============ VIDEO DE FONDO: se detiene si el usuario pide menos movimiento ============ */
+document.addEventListener("DOMContentLoaded", () => {
+  const v = document.querySelector(".hero-video__media");
+  if (!v) return;
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const apply = () => { if (mq.matches) { v.pause(); v.removeAttribute("autoplay"); } else { v.play().catch(() => {}); } };
+  apply();
+  mq.addEventListener?.("change", apply);
+});
