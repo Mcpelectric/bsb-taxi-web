@@ -29,6 +29,7 @@
         <a href="#planes">Planes</a>
         <a href="#plataforma">Plataforma</a>
         <a href="#postula">Conductores</a>
+        <a href="#bolsa" data-board-link>Bolsa</a>
         <a href="#faq">Preguntas</a>
         <a href="#contacto">Contacto</a>
         <a href="#contratar" class="btn btn--primary nav__cta">Contratar convenio</a>
@@ -673,6 +674,112 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- ============ BOLSA DE TAXIS Y CHOFERES ============ -->
+    <section class="section board" id="bolsa" hidden>
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Bolsa BSB</span>
+          <h2>Bolsa de taxis y choferes</h2>
+          <p>¿Tienes un taxi y buscas chofer? ¿Eres chofer y buscas un taxi para manejar? Todos los avisos están <strong>verificados por BSB Taxi</strong> y nosotros los ponemos en contacto.</p>
+        </div>
+
+        <div class="board__bar">
+          <div class="board__tabs" role="tablist">
+            <button type="button" class="is-active" data-board-tab="taxi" role="tab">🚕 Taxis buscan chofer <small data-board-count="taxi"></small></button>
+            <button type="button" data-board-tab="chofer" role="tab">🙋 Choferes buscan taxi <small data-board-count="chofer"></small></button>
+          </div>
+          <div class="board__actions">
+            <button type="button" class="btn btn--primary" data-board-open="taxiDialog">Publicar mi taxi</button>
+            <button type="button" class="btn btn--outline" data-board-open="choferDialog">Busco taxi para manejar</button>
+          </div>
+        </div>
+
+        <div class="board__list" id="boardList" aria-live="polite"><div class="board__empty">Cargando avisos…</div></div>
+        <p class="board__note">🔒 No publicamos teléfonos, patentes ni apellidos. Toca <strong>“Me interesa”</strong> y BSB Taxi los pone en contacto.</p>
+      </div>
+
+      <!-- Publicar taxi (dueño busca chofer) -->
+      <dialog class="bdialog" id="taxiDialog">
+        <div class="bdialog__in">
+          <div class="bdialog__head"><div><h3>Publicar mi taxi</h3><p>Revisamos tus documentos y publicamos el aviso por 30 días.</p></div><button type="button" class="bdialog__x" data-board-close aria-label="Cerrar">×</button></div>
+          <form id="taxiBoardForm" novalidate>
+            <div class="grid-2">
+              <label class="field"><span>Nombre y apellido *</span><input name="ownerName" required autocomplete="name" /></label>
+              <label class="field"><span>RUT *</span><input name="rut" required placeholder="12.345.678-9" /></label>
+              <label class="field"><span>Teléfono / WhatsApp *</span><input name="telefono" type="tel" required placeholder="+56 9 1234 5678" autocomplete="tel" /></label>
+              <label class="field"><span>Correo *</span><input name="email" type="email" required autocomplete="email" /></label>
+              <label class="field"><span>Tipo de vehículo *</span><select name="vehiculoTipo" required><option value="">Selecciona…</option><option>Taxi</option><option>Taxi ejecutivo</option><option>Van</option></select></label>
+              <label class="field"><span>Marca, modelo y año *</span><input name="modelo" required placeholder="Ej: Toyota Corolla 2021" /></label>
+              <label class="field"><span>Patente * <small>(no se publica)</small></span><input name="patente" required maxlength="8" placeholder="ABCD12" /></label>
+              <label class="field"><span>Sector o comuna *</span><input name="comuna" required placeholder="Ej: Punta Arenas, sector norte" /></label>
+              <label class="field"><span>Turno *</span><select name="turno" required><option value="">Selecciona…</option><option>Día</option><option>Noche</option><option>Jornada completa</option><option>Fines de semana</option><option>A convenir</option></select></label>
+              <label class="field"><span>Modalidad de pago *</span><select name="modalidad" required><option value="">Selecciona…</option><option>Cuota diaria (renta)</option><option>Porcentaje de lo recaudado</option><option>Sueldo fijo</option><option>A convenir</option></select></label>
+              <label class="field"><span>Vence revisión técnica *</span><input name="vencRevision" type="date" required /></label>
+              <label class="field"><span>Vence permiso de circulación *</span><input name="vencPermiso" type="date" required /></label>
+            </div>
+            <label class="field"><span>Condiciones <small>(opcional)</small></span><input name="condiciones" maxlength="200" placeholder="Ej: $25.000 diarios, bencina por cuenta del chofer" /></label>
+            <label class="field"><span>Requisitos para el chofer <small>(opcional)</small></span><textarea name="requisitos" rows="2" maxlength="300" placeholder="Ej: 2 años de experiencia, buen trato, licencia A1 vigente"></textarea></label>
+            <div class="docs">
+              <label class="doc"><input type="file" name="docCedula" accept="image/*,.pdf" required /><span class="doc__ico">🪪</span><span class="doc__txt"><strong>Tu cédula *</strong><small>Ambos lados</small></span><span class="doc__state">Subir</span></label>
+              <label class="doc"><input type="file" name="docPadron" accept="image/*,.pdf" required /><span class="doc__ico">🚗</span><span class="doc__txt"><strong>Padrón *</strong><small>Inscripción vigente</small></span><span class="doc__state">Subir</span></label>
+              <label class="doc"><input type="file" name="docRevision" accept="image/*,.pdf" required /><span class="doc__ico">🔧</span><span class="doc__txt"><strong>Revisión técnica *</strong><small>Vigente</small></span><span class="doc__state">Subir</span></label>
+              <label class="doc"><input type="file" name="docPermiso" accept="image/*,.pdf" required /><span class="doc__ico">🧾</span><span class="doc__txt"><strong>Permiso de circulación *</strong><small>Vigente</small></span><span class="doc__state">Subir</span></label>
+              <label class="doc"><input type="file" name="docSoap" accept="image/*,.pdf" required /><span class="doc__ico">🛡️</span><span class="doc__txt"><strong>SOAP *</strong><small>Vigente</small></span><span class="doc__state">Subir</span></label>
+            </div>
+            <div class="hp" aria-hidden="true"><label>No completar <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+            <label class="check"><input type="checkbox" name="acepta" required /><span>Declaro que soy dueño del vehículo o estoy autorizado para ofrecerlo, y autorizo a BSB Taxi a revisar mis documentos. *</span></label>
+            <p class="form-error" data-board-error role="alert" hidden></p>
+            <button type="submit" class="btn btn--primary btn--block btn--lg">Enviar aviso</button>
+          </form>
+          <div class="bdialog__ok" data-board-ok hidden></div>
+        </div>
+      </dialog>
+
+      <!-- Publicar chofer (chofer aprobado busca taxi) -->
+      <dialog class="bdialog" id="choferDialog">
+        <div class="bdialog__in">
+          <div class="bdialog__head"><div><h3>Busco taxi para manejar</h3><p>Solo para choferes aprobados por BSB Taxi. Entra con tu RUT y el PIN de la app del chofer.</p></div><button type="button" class="bdialog__x" data-board-close aria-label="Cerrar">×</button></div>
+          <form id="choferBoardForm" novalidate>
+            <div class="grid-2">
+              <label class="field"><span>RUT *</span><input name="rut" required placeholder="12.345.678-9" /></label>
+              <label class="field"><span>PIN de la app *</span><input name="pin" type="password" inputmode="numeric" maxlength="6" required autocomplete="off" /></label>
+              <label class="field"><span>Turno que buscas *</span><select name="turno" required><option value="">Selecciona…</option><option>Día</option><option>Noche</option><option>Jornada completa</option><option>Fines de semana</option><option>A convenir</option></select></label>
+              <label class="field"><span>Sector o comuna *</span><input name="comuna" required placeholder="Ej: Punta Arenas" /></label>
+            </div>
+            <label class="field"><span>Cuéntales sobre ti <small>(opcional)</small></span><textarea name="mensaje" rows="3" maxlength="300" placeholder="Ej: 5 años manejando taxi, conozco bien la ciudad, disponible desde ya"></textarea></label>
+            <p class="form-error" data-board-error role="alert" hidden></p>
+            <button type="submit" class="btn btn--primary btn--block btn--lg">Enviar aviso</button>
+            <p class="board__note">¿Aún no eres chofer BSB? <a href="#postula" data-board-close>Postula aquí</a>.</p>
+          </form>
+          <div class="bdialog__ok" data-board-ok hidden></div>
+        </div>
+      </dialog>
+
+      <!-- Me interesa -->
+      <dialog class="bdialog" id="interestDialog">
+        <div class="bdialog__in">
+          <div class="bdialog__head"><div><h3>Me interesa</h3><p id="interestSubtitle"></p></div><button type="button" class="bdialog__x" data-board-close aria-label="Cerrar">×</button></div>
+          <form id="interestForm" novalidate>
+            <div class="grid-2" data-for="taxi">
+              <label class="field"><span>Tu RUT *</span><input name="rut" placeholder="12.345.678-9" /></label>
+              <label class="field"><span>PIN de la app *</span><input name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" /></label>
+            </div>
+            <div class="grid-2" data-for="chofer">
+              <label class="field"><span>Nombre y apellido *</span><input name="nombre" autocomplete="name" /></label>
+              <label class="field"><span>Teléfono / WhatsApp *</span><input name="telefono" type="tel" placeholder="+56 9 1234 5678" autocomplete="tel" /></label>
+              <label class="field"><span>Correo</span><input name="email" type="email" autocomplete="email" /></label>
+              <label class="field"><span>Sector o comuna</span><input name="comuna" /></label>
+              <label class="field field--full"><span>¿Qué vehículo ofreces? *</span><input name="vehiculo" placeholder="Ej: Taxi Toyota Corolla 2021, turno noche" /></label>
+            </div>
+            <label class="field"><span>Mensaje <small>(opcional)</small></span><textarea name="mensaje" rows="2" maxlength="300"></textarea></label>
+            <p class="form-error" data-board-error role="alert" hidden></p>
+            <button type="submit" class="btn btn--primary btn--block btn--lg">Enviar a BSB Taxi</button>
+          </form>
+          <div class="bdialog__ok" data-board-ok hidden></div>
+        </div>
+      </dialog>
     </section>
 
     <!-- ============ CÓMO FUNCIONA ============ -->

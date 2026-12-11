@@ -70,3 +70,13 @@ La sección **Conductores** (`#postula`) recibe postulaciones de taxistas con su
     sola vez) y el enlace a la app del chofer.
   - El ERP solo acepta postulaciones desde las direcciones de `APPLY_ALLOWED_ORIGINS` (por defecto
     `https://bsb-taxi.onrender.com`). Si usas un dominio propio, agrégalo en esa variable del ERP.
+
+## 7. Bolsa de taxis y choferes
+
+La sección **Bolsa** (`#bolsa`) muestra los avisos aprobados en el ERP (`CONFIG.erpUrl`):
+
+- **Publicar mi taxi:** el dueño envía los datos del vehículo y sus documentos; BSB lo revisa y lo publica por 30 días.
+- **Busco taxi para manejar:** solo choferes aprobados por BSB, con su RUT y el PIN de la app.
+- **Me interesa:** el interesado deja sus datos (o RUT + PIN si es chofer) y BSB pone en contacto a las partes.
+- En la página no se muestran teléfonos, correos, RUT, patentes ni apellidos.
+- Si `CONFIG.erpUrl` está vacío, la sección y su enlace del menú se ocultan.

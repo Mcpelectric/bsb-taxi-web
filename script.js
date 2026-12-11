@@ -676,3 +676,185 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+/* ============ BOLSA DE TAXIS Y CHOFERES ============ */
+document.addEventListener("DOMContentLoaded", () => {
+  const section = document.getElementById("bolsa");
+  if (!section) return;
+  if (!CONFIG.erpUrl) { document.querySelectorAll("[data-board-link]").forEach(a => a.remove()); return; }
+  section.hidden = false;
+
+  const API = CONFIG.erpUrl + "/api/public/board";
+  const list = document.getElementById("boardList");
+  const esc = (t) => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let posts = [];
+  let tab = "taxi";
+  let currentPost = null;
+
+  const card = (p) => {
+    const rows = p.kind === "taxi"
+      ? [["Turno", p.turno], ["Pago", [p.modalidad, p.condiciones].filter(Boolean).join(" · ")], ["Sector", p.comuna], ["Requisitos", p.requisitos]]
+      : [["Licencia", p.licencia], ["Experiencia", p.experiencia], ["Turno", p.turno], ["Sector", p.comuna]];
+    const title = p.kind === "taxi" ? `${p.vehiculoTipo} · ${p.modelo}` : p.driver;
+    const by = p.kind === "taxi" ? `Publica ${esc(p.owner)} · ${esc(p.publishedDate)}` : `Publicado ${esc(p.publishedDate)}`;
+    return `<article class="bcard">
+      <div class="bcard__top"><span class="bcard__kind">${p.kind === "taxi" ? "🚕 Busca chofer" : "🙋 Busca taxi"}</span><span class="bcard__ok">✓ Verificado BSB</span></div>
+      <h3>${esc(title)}</h3>
+      <dl>${rows.filter(r => r[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+      ${p.kind === "chofer" && p.mensaje ? `<p class="bcard__msg">“${esc(p.mensaje)}”</p>` : ""}
+      <div class="bcard__foot"><span>${by}</span><button type="button" class="btn btn--primary" data-interest="${esc(p.id)}">Me interesa</button></div>
+    </article>`;
+  };
+
+  const render = () => {
+    const shown = posts.filter(p => p.kind === tab);
+    section.querySelectorAll("[data-board-count]").forEach(el => {
+      const n = posts.filter(p => p.kind === el.dataset.boardCount).length;
+      el.textContent = n ? `(${n})` : "";
+    });
+    list.innerHTML = shown.length ? shown.map(card).join("")
+      : `<div class="board__empty">${tab === "taxi" ? "Aún no hay taxis buscando chofer. ¿Tienes uno? <strong>Publica tu taxi</strong>." : "Aún no hay choferes buscando taxi. ¿Eres chofer BSB? <strong>Publica tu disponibilidad</strong>."}</div>`;
+  };
+
+  const load = async () => {
+    try {
+      const res = await fetch(API, { headers: { Accept: "application/json" } });
+      const d = await res.json();
+      posts = d.posts || [];
+      render();
+    } catch (e) {
+      list.innerHTML = `<div class="board__empty">No pudimos cargar los avisos. Intenta de nuevo en unos minutos.</div>`;
+    }
+  };
+
+  section.querySelectorAll("[data-board-tab]").forEach(b => b.addEventListener("click", () => {
+    tab = b.dataset.boardTab;
+    section.querySelectorAll("[data-board-tab]").forEach(x => x.classList.toggle("is-active", x === b));
+    render();
+  }));
+
+  // ----- diálogos -----
+  const resetDialog = (dlg) => {
+    const form = dlg.querySelector("form");
+    form.reset(); form.hidden = false;
+    form.querySelectorAll(".doc").forEach(d => { d.classList.remove("is-ok", "is-invalid"); d.querySelector(".doc__state").textContent = "Subir"; });
+    dlg.querySelector("[data-board-error]").hidden = true;
+    dlg.querySelector("[data-board-ok]").hidden = true;
+  };
+  const openDialog = (id) => { const dlg = document.getElementById(id); resetDialog(dlg); dlg.showModal(); };
+  section.querySelectorAll("[data-board-open]").forEach(b => b.addEventListener("click", () => openDialog(b.dataset.boardOpen)));
+  section.querySelectorAll("[data-board-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
+  section.querySelectorAll("dialog").forEach(dlg => dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); }));
+
+  list.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-interest]");
+    if (!b) return;
+    currentPost = posts.find(p => p.id === b.dataset.interest);
+    if (!currentPost) return;
+    const dlg = document.getElementById("interestDialog");
+    resetDialog(dlg);
+    const isTaxi = currentPost.kind === "taxi";
+    dlg.querySelector('[data-for="taxi"]').hidden = !isTaxi;
+    dlg.querySelector('[data-for="chofer"]').hidden = isTaxi;
+    document.getElementById("interestSubtitle").textContent = isTaxi
+      ? `${currentPost.vehiculoTipo} · ${currentPost.modelo}. Para postular a este taxi debes ser chofer aprobado por BSB: entra con tu RUT y el PIN de la app.`
+      : `${currentPost.driver} busca taxi (${currentPost.turno}). Déjanos tus datos y te ponemos en contacto.`;
+    dlg.showModal();
+  });
+
+  // RUT con formato y patente en mayúsculas
+  section.querySelectorAll('input[name="rut"]').forEach(i => i.addEventListener("input", () => { i.value = formatRut(i.value); }));
+  section.querySelectorAll('input[name="patente"]').forEach(i => i.addEventListener("input", () => { i.value = i.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); }));
+  section.querySelectorAll('input[name="pin"]').forEach(i => i.addEventListener("input", () => { i.value = i.value.replace(/\D/g, ""); }));
+
+  // Documentos del taxi
+  const taxiForm = document.getElementById("taxiBoardForm");
+  taxiForm.querySelectorAll('.doc input[type="file"]').forEach(input => {
+    const doc = input.closest(".doc");
+    input.addEventListener("change", () => {
+      const f = input.files[0];
+      doc.classList.remove("is-ok", "is-invalid");
+      if (!f) { doc.querySelector(".doc__state").textContent = "Subir"; return; }
+      const ok = (/^image\//.test(f.type) || /\.pdf$/i.test(f.name)) && f.size <= 5 * 1024 * 1024;
+      if (!ok) { input.value = ""; doc.classList.add("is-invalid"); doc.querySelector(".doc__state").textContent = "Foto o PDF, máx. 5 MB"; return; }
+      doc.classList.add("is-ok"); doc.querySelector(".doc__state").textContent = "✓ Listo";
+    });
+  });
+  const todayIso = new Date().toISOString().split("T")[0];
+  taxiForm.querySelectorAll('input[type="date"]').forEach(i => i.min = todayIso);
+
+  const showErr = (form, msg) => { const el = form.querySelector("[data-board-error]"); el.textContent = msg; el.hidden = false; };
+  const showOk = (form, title, msg) => {
+    form.hidden = true;
+    const ok = form.parentElement.querySelector("[data-board-ok]");
+    ok.innerHTML = `<div class="success__ico"><svg viewBox="0 0 24 24" width="40" height="40"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>${esc(title)}</h3><p>${esc(msg)}</p><button type="button" class="btn btn--ghost" data-board-close>Cerrar</button>`;
+    ok.querySelector("[data-board-close]").addEventListener("click", () => form.closest("dialog").close());
+    ok.hidden = false;
+  };
+  const send = async (form, url, body, isJson) => {
+    const btn = form.querySelector('button[type="submit"]');
+    const label = btn.textContent;
+    btn.disabled = true; btn.textContent = "Enviando…";
+    try {
+      const res = await fetch(url, isJson
+        ? { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) }
+        : { method: "POST", headers: { Accept: "application/json" }, body });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) { showErr(form, d.message || "No pudimos enviar tu solicitud."); return null; }
+      return d;
+    } catch (e) {
+      showErr(form, "No pudimos conectar con el sistema. Inténtalo de nuevo en unos minutos.");
+      return null;
+    } finally { btn.disabled = false; btn.textContent = label; }
+  };
+  const need = (form, names) => {
+    const missing = names.filter(n => !String(form.elements[n].value || "").trim());
+    form.querySelectorAll(".is-invalid").forEach(x => { if (x.tagName !== "LABEL") x.classList.remove("is-invalid"); });
+    missing.forEach(n => form.elements[n].classList.add("is-invalid"));
+    return missing.length === 0;
+  };
+
+  taxiForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    taxiForm.querySelector("[data-board-error]").hidden = true;
+    if (!need(taxiForm, ["ownerName", "rut", "telefono", "email", "vehiculoTipo", "modelo", "patente", "comuna", "turno", "modalidad", "vencRevision", "vencPermiso"])) return showErr(taxiForm, "Completa los campos marcados en rojo.");
+    if (!isValidRut(taxiForm.elements.rut.value)) return showErr(taxiForm, "Revisa tu RUT.");
+    const missingDocs = [...taxiForm.querySelectorAll('.doc input[type="file"]')].filter(i => !i.files.length);
+    if (missingDocs.length) return showErr(taxiForm, `Faltan ${missingDocs.length} documento(s) por subir.`);
+    if (!taxiForm.elements.acepta.checked) return showErr(taxiForm, "Debes aceptar la declaración.");
+    const d = await send(taxiForm, API + "/taxi", new FormData(taxiForm), false);
+    if (d) showOk(taxiForm, "¡Aviso enviado!", d.message);
+  });
+
+  const choferForm = document.getElementById("choferBoardForm");
+  choferForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    choferForm.querySelector("[data-board-error]").hidden = true;
+    if (!need(choferForm, ["rut", "pin", "turno", "comuna"])) return showErr(choferForm, "Completa los campos marcados en rojo.");
+    if (!isValidRut(choferForm.elements.rut.value)) return showErr(choferForm, "Revisa tu RUT.");
+    const f = choferForm.elements;
+    const d = await send(choferForm, API + "/chofer", { rut: f.rut.value, pin: f.pin.value, turno: f.turno.value, comuna: f.comuna.value, mensaje: f.mensaje.value }, true);
+    if (d) showOk(choferForm, "¡Aviso enviado!", d.message);
+  });
+
+  const interestForm = document.getElementById("interestForm");
+  interestForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    interestForm.querySelector("[data-board-error]").hidden = true;
+    if (!currentPost) return;
+    const f = interestForm.elements;
+    let body;
+    if (currentPost.kind === "taxi") {
+      if (!need(interestForm, ["rut", "pin"])) return showErr(interestForm, "Ingresa tu RUT y tu PIN.");
+      if (!isValidRut(f.rut.value)) return showErr(interestForm, "Revisa tu RUT.");
+      body = { rut: f.rut.value, pin: f.pin.value, mensaje: f.mensaje.value };
+    } else {
+      if (!need(interestForm, ["nombre", "telefono", "vehiculo"])) return showErr(interestForm, "Completa los campos marcados en rojo.");
+      body = { nombre: f.nombre.value, telefono: f.telefono.value, email: f.email.value, comuna: f.comuna.value, vehiculo: f.vehiculo.value, mensaje: f.mensaje.value };
+    }
+    const d = await send(interestForm, `${API}/${encodeURIComponent(currentPost.id)}/interest`, body, true);
+    if (d) showOk(interestForm, "¡Solicitud enviada!", d.message);
+  });
+
+  load();
+});
